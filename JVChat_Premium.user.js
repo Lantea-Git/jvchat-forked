@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.2.9.280
+// @version        0.2.9.320
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -135,14 +135,20 @@ header.jv-header-menu,
 
 /* [NEW LAYOUT SCROLL RESPAWN 2 MSG ]*/
 
-#forum-main-col > .container__main:nth-last-of-type(2) {
+/*
+#forum-main-col > .container__main:nth-last-of-type(2),
+*/
+#forum-main-col > .container__main.container__main--jvchatlistmsg {
     height: 100% !important;
     min-height: 0 !important;
     display :block !important;
     overflow: hidden !important; 
 }
 
-#forum-main-col > .container__main:nth-last-of-type(1) {
+/*
+#forum-main-col > .container__main:nth-last-of-type(1),
+*/
+#forum-main-col > .container__main.container__main--jvchatform {
     height: auto !important;
 }
 
@@ -2114,6 +2120,7 @@ function clearPage(document) {
     let formContainer = document.querySelector(".container__post");
     if (formContainer) {
         formContainer.id = "bloc-formulaire-forum";
+        formContainer.closest(".container__main")?.classList.add("container__main--jvchatform");
     }
 
     if (formContainer) {
@@ -2146,6 +2153,7 @@ function clearPage(document) {
     let messagesContainer = document.getElementById("listMessages") || document.querySelector(".conteneur-messages-pagi");
     if (messagesContainer) {
         messagesContainer.insertAdjacentHTML("afterbegin", "<div id='jvchat-main'><hr class='jvchat-ruler'></div>");
+        messagesContainer.closest(".container__main")?.classList.add("container__main--jvchatlistmsg");
     }
     document.getElementById("forum-main-col").insertAdjacentHTML("afterbegin", "<div id='jvchat-alerts'><div id='jvchat-fixed-alert' class='jvchat-hide'><div class='alert-row'></div></div><div id='jvchat-turbo-warning' class='jvchat-hide'><button class='close jvchat-alert-hide' aria-hidden='true' data-dismiss='alert' type='button'>×</button><div class='alert-row'></div></div><div id='jvchat-degraded-refresh-warning' class='jvchat-hide'><div class='alert-row'></div></div></div>");
 
