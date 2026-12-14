@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.2.9.375
+// @version        0.2.9.380
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -959,6 +959,7 @@ hr.jvchat-ruler:first-of-type {
 
 .jvchat-main-switch-info {
     font-weight: normal;
+    color: lightgray;
 }
 
 #jvchat-alerts.jvchat-hide-alerts #jvchat-turbo-warning,
@@ -2017,11 +2018,11 @@ function getPanelHtml() {
                             <i></i>
                             <span id="jvchat-turbo-span" class="jvchat-main-switch-span">Mode Turbo</span>
                         </label>
-                        <label id="jvchat-eco-mode" class="jvchat-main-switch" title="Rafraîchissement + lent . Le mode ECO va ralentir le nombre de requêtes et stopper les notifs en arrière-plan.">
+                        <label id="jvchat-eco-mode" class="jvchat-main-switch" title="Rafraîchissement plus lent. \n Le mode ECO va ralentir le nombre de requêtes et stopper les notifs en arrière-plan.">
                             <input id="jvchat-eco-mode-checkbox" type="checkbox">
                             <i></i>
-                            <span id="jvchat-eco-mode-span" class="jvchat-main-switch-span">Mode Eco NO403</span>
-                            <p class="jvchat-main-switch-info">Le mode ECO va stopper les notifs en arrière-plan et ralentir le nombre de requêtes. </p>
+                            <span id="jvchat-eco-mode-span" class="jvchat-main-switch-span">Mode Eco 403</span>
+                            <p class="jvchat-main-switch-info">Le mode ECO NO 403 va stopper les notifs en arrière-plan et ralentir le nombre de requêtes. </p>
                         </label>
                     </div>
                 </div>
