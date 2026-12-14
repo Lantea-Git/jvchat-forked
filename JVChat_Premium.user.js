@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.2.9.350
+// @version        0.2.9.367
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -938,7 +938,8 @@ hr.jvchat-ruler:first-of-type {
 }
 
 .jvchat-main-switch input:checked + i {
-    background-color: #4bd763;
+    /* background-color: #4bd763; */
+    background-color: #a4b5b0;
 }
 
 .jvchat-main-switch input:checked + i::before {
