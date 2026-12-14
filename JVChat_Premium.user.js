@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.2.9.368
+// @version        0.2.9.369
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -2008,12 +2008,12 @@ function getPanelHtml() {
                         <label id="jvchat-turbo" class="jvchat-main-switch" title="Actualise la liste des messages plus rapidement">
                             <input id="jvchat-turbo-checkbox" type="checkbox">
                             <i></i>
-                            <span class="jvchat-main-switch-span" id="jvchat-turbo-span">Mode Turbo</span>
+                            <span id="jvchat-turbo-span" class="jvchat-main-switch-span">Mode Turbo</span>
                         </label>
-                        <label id="jvchat-eco-mode" class="jvchat-main-switch" title="Rafraîchissement lent sans notifs sur les onglets inactifs (Evite 403)">
+                        <label id="jvchat-eco-mode" class="jvchat-main-switch" title="Rafraîchissement + lent natif SANS NOTIFS SUR LES ONGLETS (Evite 403)">
                             <input id="jvchat-eco-mode-checkbox" type="checkbox">
                             <i></i>
-                            <span class="jvchat-main-switch-span" id="jvchat-eco-mode-span">Mode NO 403 </span>
+                            <span id="jvchat-eco-mode-span" class="jvchat-main-switch-span">Mode No 403 </span>
                         </label>
                     </div>
                 </div>
