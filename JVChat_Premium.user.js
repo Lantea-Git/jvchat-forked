@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.2.9.369
+// @version        0.2.9.370
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -937,8 +937,11 @@ hr.jvchat-ruler:first-of-type {
     display: none;
 }
 
-.jvchat-main-switch input:checked + i {
+#jvchat-turbo input:checked + i {
     background-color: #4bd763;
+}
+#jvchat-eco-mode input:checked + i {
+    background-color: #7f7f7f;
 }
 
 .jvchat-main-switch input:checked + i::before {
@@ -2013,7 +2016,7 @@ function getPanelHtml() {
                         <label id="jvchat-eco-mode" class="jvchat-main-switch" title="Rafraîchissement + lent natif SANS NOTIFS SUR LES ONGLETS (Evite 403)">
                             <input id="jvchat-eco-mode-checkbox" type="checkbox">
                             <i></i>
-                            <span id="jvchat-eco-mode-span" class="jvchat-main-switch-span">Mode No 403 </span>
+                            <span id="jvchat-eco-mode-span" class="jvchat-main-switch-span">Mode Eco+ 403</span>
                         </label>
                     </div>
                 </div>
