@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.2.9.380
+// @version        0.2.9.386
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -891,8 +891,12 @@ hr.jvchat-ruler:first-of-type {
     position: relative;
     display: inline-block;
     margin-right: 0.5rem;
+    /* 
     width: 46px;
     height: 26px;
+    */
+    width: 42px;
+    height: 22px;
     background-color: #e6e6e6;
     border-radius: 23px;
     vertical-align: text-bottom;
@@ -903,8 +907,12 @@ hr.jvchat-ruler:first-of-type {
     content: "";
     position: absolute;
     left: 0;
-    width: 42px;
+    /*
+    width: 22px;
     height: 22px;
+    */
+    width: 38px;
+    height: 18px;
     background-color: #fff;
     border-radius: 11px;
     transform: translate3d(2px, 2px, 0) scale3d(1, 1, 1);
@@ -915,8 +923,12 @@ hr.jvchat-ruler:first-of-type {
     content: "";
     position: absolute;
     left: 0;
+    /*
     width: 22px;
     height: 22px;
+    */
+    width: 18px;
+    height: 18px;
     background-color: #fff;
     border-radius: 11px;
     box-shadow: 0 2px 2px rgba(0, 0, 0, 0.24);
@@ -958,6 +970,7 @@ hr.jvchat-ruler:first-of-type {
 }
 
 .jvchat-main-switch-info {
+    margin-top: 4px;
     font-weight: normal;
     color: lightgray;
 }
