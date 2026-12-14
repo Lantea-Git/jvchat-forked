@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.2.9.335
+// @version        0.2.9.350
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -136,9 +136,7 @@ header.jv-header-menu,
 
 /* [NEW LAYOUT SCROLL RESPAWN 2 MSG ]*/
 
-/*
-#forum-main-col > .container__main:nth-last-of-type(2),
-*/
+/* #forum-main-col > .container__main:nth-last-of-type(2), */
 #forum-main-col > .container__main.container__main--jvchatlistmsg {
     height: 100% !important;
     min-height: 0 !important;
@@ -146,9 +144,7 @@ header.jv-header-menu,
     overflow: hidden !important; 
 }
 
-/*
-#forum-main-col > .container__main:nth-last-of-type(1),
-*/
+/* #forum-main-col > .container__main:nth-last-of-type(1), */
 #forum-main-col > .container__main.container__main--jvchatform {
     height: auto !important;
 }
@@ -883,7 +879,7 @@ hr.jvchat-ruler:first-of-type {
     cursor: pointer;
 }
 
-#jvchat-turbo {
+.jvchat-main-switch {
     display: inline-block;
     cursor: pointer;
     margin-top: 0.3rem;
@@ -891,7 +887,7 @@ hr.jvchat-ruler:first-of-type {
     position: relative;
 }
 
-#jvchat-turbo i {
+.jvchat-main-switch i {
     position: relative;
     display: inline-block;
     margin-right: 0.5rem;
@@ -903,7 +899,7 @@ hr.jvchat-ruler:first-of-type {
     transition: all 0.3s linear;
 }
 
-#jvchat-turbo i::before {
+.jvchat-main-switch i::before {
     content: "";
     position: absolute;
     left: 0;
@@ -915,7 +911,7 @@ hr.jvchat-ruler:first-of-type {
     transition: all 0.25s linear;
 }
 
-#jvchat-turbo i::after {
+.jvchat-main-switch i::after {
     content: "";
     position: absolute;
     left: 0;
@@ -928,32 +924,32 @@ hr.jvchat-ruler:first-of-type {
     transition: all 0.2s ease-in-out;
 }
 
-#jvchat-turbo:active i::after {
+.jvchat-main-switch:active i::after {
     width: 28px;
     transform: translate3d(2px, 2px, 0);
 }
 
-#jvchat-turbo:active input:checked + i::after {
+.jvchat-main-switch:active input:checked + i::after {
     transform: translate3d(16px, 2px, 0);
 }
 
-#jvchat-turbo input {
+.jvchat-main-switch input {
     display: none;
 }
 
-#jvchat-turbo input:checked + i {
+.jvchat-main-switch input:checked + i {
     background-color: #4bd763;
 }
 
-#jvchat-turbo input:checked + i::before {
+.jvchat-main-switch input:checked + i::before {
     transform: translate3d(18px, 2px, 0) scale3d(0, 0, 0);
 }
 
-#jvchat-turbo input:checked + i::after {
+.jvchat-main-switch input:checked + i::after {
     transform: translate3d(22px, 2px, 0);
 }
 
-#jvchat-turbo-span {
+.jvchat-main-switch-span {
     position: absolute;
     margin-top: 4px;
 }
@@ -1448,10 +1444,22 @@ let firstMessageDate = undefined;
 let lastEditionTime = {};  // id => [timestamp, edition, deleted]
 let messagesByPage = {};
 let userConnected = undefined;
-let updateIntervals = [2, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 10, 10, 10, 10, 10, 10, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 30, 30, 30, 30, 30, 30, 30, 30, 60];
+
+//let updateIntervals = [2, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 10, 10, 10, 10, 10, 10, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 30, 30, 30, 30, 30, 30, 30, 30, 60];
+//let transisitions = [0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 19, 19, 19, 19, 19, 19, 19, 19, 31];
+//let updateIntervalIdx = 2;
+//let updateIntervalMax = updateIntervals.length - 1;
+
+// Depuis le 17 novembre 2026, Cloudflare répond 429 quand les pages de topic sont rafraîchies trop souvent en XHR
+// ecoUpdateIntervals => pour pool moins vite
+// updateIntervals => Ancien polling via module GM
+// Ces intervalles sont issus de Rand0max
+let fastUpdateIntervals = [2, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 10, 10, 10, 10, 10, 10, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 30, 30, 30, 30, 30, 30, 30, 30, 60];
+let ecoUpdateIntervals = [10, 12, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 20, 20, 20, 20, 20, 20, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 35, 35, 35, 35, 35, 35, 35, 35, 60];
 let transisitions = [0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 19, 19, 19, 19, 19, 19, 19, 19, 31];
 let updateIntervalIdx = 2;
-let updateIntervalMax = updateIntervals.length - 1;
+let updateIntervalMax = ecoUpdateIntervals.length - 1;
+
 let isLocked = false;
 let isError = false;
 let isAlert = false;
@@ -1498,6 +1506,7 @@ function defaultConfig() {
         legacy_mode: false,
         risibank_height: 225,
         show_pseudo: true,
+        eco_mode: true,
         turbo_alerted: false,
         sound: "data:audio/mp3;base64, SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI3LjEwMgAAAAAAAAAAAAAA//uQwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAVAAAj6gAXFxcXIiIiIiIuLi4uLjo6Ojo6RUVFRVFRUVFRXV1dXV1oaGhoaHR0dHR/f39/f4uLi4uLl5eXl5eioqKirq6urq66urq6usXFxcXF0dHR0d3d3d3d6Ojo6Oj09PT09P////8AAAAATGF2YzU4LjUxAAAAAAAAAAAAAAAAJAYeAAAAAAAAI+ptpORkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//uQxAADk4YMnkEhl4L4QRnAkKWBAABvophhAsi/Z+qFd2/d6uJ0lh9XV7KPPMdJgaUaIgujxzFGPE2ktRjxMTdXafzC28Vcbwo49HSYm3ib//mKurj+JgaIQcgyDMRDNi9L0vfOvRuBajLZ43Tc3OpfNxlcpVn6zZnYGX17G2cbSHJsbni9huBKuNCwvyZzbROL6bBCmMSiP5MXwbM1+PvnK2dVn6zf7crHG5/f1on7+GLo95cEwwKGORk76jMgZR0gwgc35/kBJJRgjfGcBGBAjaY/LgmbxIEFRWTz65JBdui5ORgmSZOc/7Xd7nyMVituHKOKAYd/NcnrKFBiewUYXUFBinxRqR3qMKMdQUMYvs6tHvTBM3BG3y4Az8GFwTJ+u3/hBFv/qEme5IECCBACCIxepOI24UoSRC4/CEFDorbpAFAQJDfRpMeF6RrMo9pAupKGT678mgVJ/ygADLcECbamKEkCMA4G266kS6ogAAE6IOYiTB3hct+2Zn5mf37DhZ3bfsbXvn9nPxhyEQwPiPGsPKHktr41h5CYLHeO//uSxBiAWpYI6qMlhgsfQJ8UkydJz/FiwzXksn2WZt2wbiOT473mjZm+2vP7TBGSCwzGsMDBYrOCZ2OQvzy9/jh1eJZmeUHAmRTRu86vudv9swiWfsQn/sLDNf7FV8evkgwq/Pbe7b8z18Xxr7HB4sWcwYCOT7wLGV71HxzBujMIjM/M3KUWLFhgYGC/5bfOBIMHCoYcsocRMUJBgTDBxYsu/NFk9RxxhfHczMxDEc/Xzx2JZ+Zv0IIIRREywsymjLMljdU/60XWzDLlSC14oaEi6FAycKiUdQhsTk4sJl5Km0TcSUPFjtQSreVAGPChZAFsiLMOhR8RaqPIqT6SJEKcWCxAXJ1hpM4QJKtJE54NLEQy2nWLIi9U2uUtm5Mi8ZyGzxAQDsT725QkyqhRsng0rNGJ9w0gc+goygow8MQNwgSzklPWsIzKZRlNCRLE4VdFnEotKEiq7i0idygay2ER4WJ3NFSIujLui6pu3G0fal9afC2ZoUUKjIWYLoRzdUAAAdtpSljUoFR5tpa6VJceiiaHDKyryQtY1RaBIqHKCP/7ksQQgdjCDPikmTNDCcEfFpKQAbMWTEgjwookDhlpkMDi0ThgQQoUYMvTxCPIpgE8QtE+iKLJFCaiS1VcPj7oIJ1mKzmPH00MlFEbM0bI7PKWKxNGYJ56kmuwC4mXmpBsPHBE/TZKZgoda0PsIiRuyBhhD0MN9lhsgGl+F5oGnFyLHqRdYhkJh0hm1iCrUgZu7XP1B9HTSYJ8wII2TmTBoiHjR5VyN57mBimSWQ8YQCp74PyStZBpfQiPUwwo6J29FKqU5tm51Ml50i0jbJAqtNDvaWenZaLiyjVFVm4ymRLzQxQYhqDaqMqsVbiojXw5QqNIrg0JaYabfFVZCUQKnzkqiTMMGS1uJywzXkqjbe2Xb7/JFjEpL8rJAmhXQoQsnBah1z8ONl7KYomR0StnWab0jE1XhhRG66EiDQems0rU+WQkicIzbs1AUmyClUCGCbRAcWGpIiQqwzofM0sTsnjaSMrFlzTK6jiOKzxWxcbRpa5glRW0Zqmi6gBBDBEACALWUugs4tZMZIP8t+jGcU5EGdz1uIbn9Zh2zVgWEYb/+5LEEoAZei0VGbqAAy4iZKs7oAD4BmU5AbSaCkossWMiAGpiYCivAOCqbppug0DDoJAABgGEgEOTfZrLWJiFgwt7Aw2DQsrqv03d1EmTAjgPUFOBtRva5vtgMAACQDI4kBcZEzjaVfX06eHphaOLGZl4nBH5sXNuvUqv1LescZFzcnDE3LiEc8n+y6PrQTqq7VLqTpIkXJ9Avl83PZgThomlapdr6ft/9f7+tW//5mm7JsgjNkC4X3ZMzAAAAWAbmrqUSQAAMVRlNvVeMfhNPPjuMQluMzHVNFVoNDkZMSTSMBQXLhiQNGGQ3mU4lGAA0g4XDAcDTI4TjiCTXC29d8FGlNhGQIQoEFv2p2kTIoLYcFnAcTdqXkJYrJ3Nr/GhVFgqsW+AqwFXnOtaVONCuUD+khdnV6hYi5CYQyJOABicvrN3VRIiud/LF9W9VzDL+vqyafdL+fu1nj//j/+QB0cJXvmcipYZeFqOHN83j9LAvP7r//8ccsq3fv1b/2fgHBqPb//7qgAAAJBWQAAAADDJAdOccBowvjtzJ2QSML4X//uSxA0AGHTtFzntAAL5J+S3O1AAI5dhYzFfBjMEoF8KgBg4MMw6AxDAyA/MJQFkyHgazC0D4MRAKswIBCgMHUBFYYFLyp4qxxsKjELWfjSBcjM2GS26FprSHdvAiaPSLkqCxUWyTn3sxEBodWeOHGMsuujCLFNlrKZiu9/rOi5lrW7Pf3h39d/+7//7++c/3s1jvWu9uS3veb/LdYk+01yt1xNZEA0srFD4o/RSMTqzqn/+Q+Gb5HmneeUe/OgAAACwRggShMAAAAEAGNrBG1LlmNJYn755GQCQnXzmGC4dCoEmOYSo4mCQkm7SmBUGh4swwAwcXRi0XZouO4GCAYF9wFgARgGlD0BkwBGw8GJgPBfAw2DwMsDYAYSByAgCbOGRhzrhjELogYHBYIgGi6CMrnSBHzQDC4PAwOAQ48dYYjXfZE0WmziDwbXEDiUBKYzfr/5XIAQRgbHCWTr//8nEEDAgBUEEC1///8uFw0J8vn2Jsrmjf6/3wQghAAc1zBymsrBAAhYOnDowmajnJNAJXOSyc+coDERfPcFAmEp6gP/7ksQSgBnxJTT5zQADCJ3iw7/QAGgYfG+lOYsQQjHpksZBwhMUCExpA8DM8lcBGT6xmdlY4CBVYX2aVD0ASOTs5ZaUDB61JngKhoeHRKYEZSVOeKjDDsjCGQMVdd/Y3PSmB5VJtygVCAaKCp0lsPBLSEU61/WebEmzb/Fc0rTRMcLNENSJV7zdZNqf3zPXHGfrf3a0Aw9IgYFDDqsLWcL/43VsOzy5///vV3/pqbeXZJALQJVXluPP/+/Z5/yRYKgFZgMQFSYIsESmF7D1ZhTYWGYuyxYmKBhV5giwHOYFkA/goA0MB4AnDAXQDswOkA0AgEQYACA+mAXARZgRQASYBUBlmSA5n0hzmQIlmGQKmMAGmDwMqNICwSAAsBCUiGzZUvVyxi3X1HYym8YHg0VjOYdAWmbAUxWlkuf7v1cpbRdyrVfkFSMpGmEwHl2W9lt7f2P1g6Xb//+OOqtncGpWu9R/yrzv7z5//////vXcMqa1YoyQO6V/IPT+/5yr/7dyAEOGQxkBUzVMo9K5gxZkF2NAyJAjMCwUIDByBvkYmMD/+5LEEAAWsLUULv+CQ3qq6XW8vj7iYmQRn4ogkiiMZGTxga1Ixm+VH4i+HBQ1C3DaqGMehIxyNQEuGHUbT6URgmpbp5mZLZVOSR9l9A4ogABg4EtdcGXQdW13vf1e5y/T361NK11w67T9drzmFTv3LPKnf5vP+ct3aXIJXstY1DoXYoeTLtY8Ecag+evA7depy32yo0NisJLa5gsRUasPb/Fxf0NdBMjFMVQAKQJkUksbEuXnBRCMEAIZbbAoMQFjwOW7BwcYkEEwCWzUnDEMNbU0gld8LjEHOm18oDBIZhkmiiZYJomlAYEARpL/pwQ3L4hRV7copIMXRLWttff+N28IbcuAgIYbkhxKJAln0+1b1dtwXQ0lMNsCDj+piO6oHAy5HkaW67gJrr4TAaKXfZ0YBxsPG4gLJo2KWN3YnIog5BBBD0cK4SxJmW3MinRh/mWuDIXZc1coGp0p3ZIAUgxEWZbah7coIqvneRMZv9X3im6f3+M3pKxwjkdF/IWq0+q4TJK/tErVADlC2K3ggCkwexEjEKCdMrlb0yJgXzBD//uSxAwDF4FDKE9p6UsXKWKF/lE6B5MQQpA0qBFDrVwswNikEhZjBosQNDAAfY0R43a4iLAQWY4WQiAgsBAJI7McCMSlMcwOOUDBEVGYhRcjHPt6ynFGguLc9o+3CteK1k4Tr8kABUaI+mlfNNTqlucpWWErqMV3un1s1bVbAVzedMQBSAQi7xF5mnexdQmFli4jZr7Y3WuN1i41i+oBfkKfS7vXVvWtf/////////atcQlc5A0XJLtAAwAXEQBYAQIUwRENfMJ2BvzMkCgMxi0HLMGGBFjCvxag1hQCfAaVMzlsxAOwUHioAzH4KEJHMIoczWPU1Ep1xighBwNlCE8wknT2o0Gi8jSyZ1Xmlr4s1IQs/7hLzVNL3yyyLpwyTWkdIYOeBiUgyhZKTmCB0gIeqGbZmRMi8ZEqSKkkltZF3VompFRaQYCNVot1IPrZFmWyK2oVEOWtFrKky+rWvS0k6lKrV6nWjUyaJ1AqgKOI34wQdW8lev0QH6PyXkUh4ABQAELABpgCICKYDQNTmAJBBhiRqWAYaSDuGBlANxhMY//7ksQRgxgJAxJP7mnC+h3iCf29KBya04E2mwHhMSkSg5QIBTKhIqD51jSf2PKDqdO2IhNWlgSK5jiMa1MGCAaIXKCZ00aBhAFvJDLAR4Flkt1pJu6zhDgQ3BQJWYgI7TqJTCBAZpFM0M2OIjOjEWaKRc+dMWMkmqL6Q+AspMFKWnZ93tdFVq2sss+tHKW+jSuFzF6V2EjsKExCpZMNxz5PuAiZDNNiEKihvEECT1upMDrEGEQAABiEAkAICuYLsHkmFfgdJjNIqaYwsBAmBMgahgkJoGaSkGimoqhpQQY6aGBBIXFDDC8RDBFIGtmBMBPNExgNVIydIwxkAOcf0BjFndzSxG1CAfNLtuFpXSah9vzjeYdIb0BtR9JnzBrNwUUebNvrOF/Wc5zTyvYu3mswawCiFHuW+4WL/FPjecf0z//8YgDk0BxYFAY0VLLNNK0ix41GBUUSdm1A6sI3gUNJoSDw4a0JzrvvfY+/edrvtQQ5C237UsAQFxhfD8GOGFaYwjkZh8humBoDAYBThJpjDAntjAAeClRfFPomLIhGnAD/+5LEGIIR5V8ab2lJQimXI2ntrSjzimptsZ1R1UEIRuaFYnjUiQ4LJZCghwvyzt98qCIKZCIkG5A5MC8DSXLIrKYQliQs73NbPqTMa4F2Xtdb0/t9dD/kPXyb5h81qLRTmZbTX3c9G2yYbRSsXYGbCdCWgQDJEkUXeAABIBA8Kpahg7hLGWkWQZZIIBglAAGDAtSYD4b5wKMZMeo1IowMLECh4GKhINq2Lo6Ax5+JMvADAkp5dvkrx3XMiCWP9JrTMrQ4nANCAs4TiHmHDyCK0t22xjT/VXrz8VN/EnDOupZ7RMOkaFw4HNlRAbL2xrh31zqGXl8qV3i7f//+xREAIYC4FpgnA+GPicAZ2BExn/96GUkPwYXoU5jiTLm2KEeYh4FA8GgADAIAgEAMLTAHSdiNLkUljPSQBY1VfhX5kj+D0u9jZ26E0/u6OIuRBU9nxGbjqNIH1mOk3pyofR5LpZEXy3qInnZbt9KVJC1VV8dW6tSK/lKf6OWaktS9un1Omej9Mmn5eg7NzmIbnzXxyn5X9/b1qB8fFzokA1E/8j80//uSxFIDVSzjDA9pa4qhFqHN7bEpNu3lv/0gQgwDgDzApAaMFQGExczSTM8ENNT9lk1RAezDpAJMVBDk3OwBQ82MiFjJRYLAa7zOQAvMaABhBdDb0Q4hxkdmXtZBQtKpmN682IenWxUDayn8HdU4/PoozEkK5sxBbqnZ27tsn/3MvXstud2Ts8vhEc8JbZLEEO9Vfdb3hOted5oZ0Yv9H9dx398lx3b+bz4b+r6xIVKArPymZ/3J0v6Pd8I5/wN6tqfagAEAEjAFRgAhFmDYl6YIo1ZmSVYmQ6KuYFACRhiBdG3yEccYQSGGNKwq3hNBCsPpl4JqngksBtOp41KhZx2McK2HWcVodMxIeJhySqS8T0MA6xyDFHzIsLo0739X0MH3dVP8p2P5yGPtELNuz9ixz8V592fnk9scnZa+ti+rbezfkEce0380P8J/Wl+nAh/eL3Om8yJJf/96DfY1/ntiYCYAAOBBBQS5jEFnmYOFQaYzgBpmhgGEAD+YPiLRo9jGBZcyPTePRmIQDTVGQz1OKLVa2LuqgRe+28jSzBFmq//7ksRvg1Pcuw4vZQmKdxChgeyZOUvpr3H/sRr+9avTcxw/z/G7BaN4gcljCFoqjbj/WmNoFndqEZ1eUwfb/VPpO9kThpyDLLBUUd1yiRb1NwL7LUurG6E/7vanMq2lNjcfp+UIUZJ9r/+39Mf73fKITr1AAaAQYAAD5gHgxGHgWQZH4uRmezjGTYKQYNoPZgQKHGVsLcc6OYWAAAY0OVXNOaVvBUgvmEBX8oVFWd1Lr6GBBYZS6VwCWEJ4oE54eidU+raI7A16k5FhgkIX6kmOKv9Jf+2hbkdCXW8zxNLET8VdfNQtP3w3K2vHUT3w336cfqn19RtHMRU8Xr93z9rHxSU9tzP/U/0lfX58tXU1FM0X+/flWWaYPQMMoAwBQkAFUqG5gDAWGCea4YLgG5lmpumYMD2YJYDhgvlUGjwDIdpGYs1AbWmskTFEwFLRoEuKexJRKhUANcnhYjIIjYW0C5YjRMhCQVHVnNC0NHBADcwOQWiIMMciQa0r0nUbPcd60tUj1r8RF7f6d10+9fDfxrt2/UVzccV///9y8+3V/zf/+5LEl4IVOeUML2kJQpWs4intISiz8/TrWQPF0sINKowOZDRZ9KxaLudffCsg9ZacCbg2pipKlH4aAQMR8qAyHA7TMqkxMocTEwhggDD7ACNsAIswYgAAUDWkuW9SqBQEYKACGgVmSl+oFdtJVj0O5PSBgI2vQRLqVwYU04RhYPbMeIh4Sa5DCsYSS1ULjrt4dYrMdeGLeZlBftSL8qQM18g35z87f/IyQ9i8jOPefD4a8Y6+WUyMtpy825eJmr5QukXGqK0P3WUpFhFxk45l3oyYic9cfyztw0q2IqS+gpPtwEACJhMkHmLgDYZUSjxljg4GDMAoYQpN5m1BxkLhoYrfUCeNMpRU3wA4FQi9aYS40MXnQSmhuNV00ODy1dhYfBdnXwa17cGoNCMlb4pJkRG2G0NXc8Tz7/fVAspL6IjfehUzff3sNJemy/3Td/0p8NR4UuBz3UGjzXLa/Cel+k9FprVpavspVQvrB7FF+7/Xru0/zbc/iL9qVRAaCnMAANTAEQDMF4HozHXZjJQDSCApzACPxMC0QU/XDWKECy+Y//uSxLYCFOnNCg8gdMp3k+HZ7KUpbDMSwOHeNfQdYO0xu7Q568+YGNgl0XzmlCEcKzY0TjBxC00OsjMcSOtAnFjyWFSKfWLaFuadot6iZSMla/l6V4Sa+nv4pKr4xnm3afMNNxOu68dykmc/zdRVw7/dXW22lQkDNrh5+butfmEj9qqa+mpYT3rjn/T16W+u+L2h5y2EWZwQ2Bt/KszlJwGgOmFMK+YnYUpj0pPmRcD6GBJGCIUeZb4NYCBOSYLbQSp0WzeIiA5TWGgCIhLHhRLh9/nhEgCoenc0E0gNNt20hBkQl6LE6LzQqUSWHnqCkiVgigOtFi1gcjCyAmd672PWTSDXjSwjzs+sZmZB/yC+jZLCp6SEkSQkOczJORT+wvH/dlNYq6s5shYlAzkGNTyUREJaKUBGAox960rVLow2pVrQVetAulVwCYAIIARMEcDIxfD2jM/DVNKiU0zgRBwMGIYcBT5vTgVGCeBEYCYDJgIgLkwCJMBEBhhAkc5ZnGAJt23TZClnLIw7gCQzkT9UchtNd7Kam5hnLcpyOauYUf/7ksTZghVV9QovZQlKurMh5eSOmNHlW1c9+rFLS0TU+ZT9avfsSRNlG3xJVuop3dtdlske9SyUy9z3JGWci9THPKSkpVKaXrfTbzjNLdMqdQ1INDfDUGxuX2jla5T59nzZJmdmYoxBsJOPvFV4vWY6CkNZ4deRBymeS9VEKJMrJPfPsGsq8S1E1HP3zvOt/rtaTJgBgGGAABWCQgDA5SIMD8VIywnbjMzDwMDgHMwmh5jTxDyKGZqH4QBus4IpD1HJAByEaBMreJ20a7DssjLAGJv1S4T3u9hD2VeORON41cd6XusEwbmwmS1KQaVB/00sVdpl96Z0k57Vcu2EDkbbSOQad6eptBOIIeWzbKCb3O0/Kt4w1v2t8N/p0WdLIxWs31O8jMzX1o/JJGdeTvf60s265THrkpFpPRw/5M7kbpVmthF32oxqu2/qyryZQl/TvHVzzSLgG8AQB5gcAVGKiOgZOgchmctXGXUG4YN4M5hKGsGLqIwZxiYOAPOXnSlGhY4PLgOWwhtZQztQqpIswMWtvBu5rbJZVKBOouC4CyD/+5LE8wNa5gcCL2TNyw8/oIHtGTlDLoOzxrPZxATjDTBDGmj0GCIELDmMtnskY+9Yqi6kKp58W41Zva0lxl2YNiyaUmRxkshX4+8fB9XlwiajbeTZWtftGrNySddWiESR7rnQplcwNtc6HsfwmZUz2nM6jsQWlGFrjI7WKaDB5GKI9PfD+PGZy1cRJKsPlrRgBADmAaAsYEQKJhqlNmQUIGZUbTZljBtmBmAwYHpaBlcBbHUWmfOAoE1pDmSCkZQ7Sn29ctjzXEY5G72Y0RkmLblAmA0pzpZAEOfEHjY+nWdtagkujPqXulpt6am3ZPnaY2/cIopyS/xFCq6m8y2wuG6zLh6Pt5zkojEGJtF5NuWon9Kzx7EdFzDkDUTJqu6lwtuoupnq/PfIq3jHTf7m/vG6i/bHhr3Ma5d3q6b67lPzpD5JxScGut9iILwco0lqGEAGMgwBQwCQUzCIMzMJUPMzClfzKHC3MGwGAwdxBDOgAfOUIBytaKm0RBxURCEd4TF4XLIix5r9tu6AfOpC/osYBzs1ZPSQiHeyefEAJxKB//uSxOwDWL4DBC9pCYsBvyCB7RkpNjgWIhjiXPKNxE0FoMFggb7RQSfRIRwRPY95ma73bLaHkykULSov9FrxM9BOolmtpa0ln3klQ5tzCWRTordrjTms3mM6opJjJjbLdSDGfwfb/Hy3K3C/UQe7FalDTldCJzNef6lpbPtQ8zrP3bctnc0DqMZkzFUxwAgACQBoQB8YcAlZjhhNGPwxUZI4TBgsAEGEOLSZdQR5kIdPiXV2teFrszG5MERpmYVC3O07LoKJV37v34zK2tcub3EI3HLGGPJA1mOtfE3aHEV5A8XR1FpPNw7wje9924svlrhH5W53NTtb403b5JHcNK2X8NB27EFpXjZzD67xq3P3d3XeS0osxHJfRLsXZSBrlTuX/b5tDmxnrdQMcvdVuyWjkTnWvXKNaUX0Xlod0mu9jcyX9LgzO2PByKFJVQJACzwgANGQNjB4IwMT0LQy400jKACWME8AsRFdmD4HCJlGMomoEEP2gkGSVSMqa80pvnKS6vRdnQcbZdCHqahrP7Nbq1s5HNTurYY/wS6J6iIurP/7ksTvA1keBQRPaMnLB8AghewZOTHvZpaTHuiTP+mnmsROK2To2qrdLjWhrX5RvG009VWZBbdGV2VLY/a0ZNwpe6iPUhRrgZqR/swg1kKiHJS6NF5Ocy2aCxefCtnJZmaWOQsCbavJw5EK7F7SEl6UtD09D0FySMlSr8a0uUU5/j5hsmputye9BkbN1tWC0hcQMAwxtYgw3J00F6MDcCYYh6YmvCbgjSYjginkJANDsMIGuyPASKUXNRuKwdTHO2le3x7Q4tG6jNJBa9HbBhzz6vqlr0s2TxW+7xjdO4UumTNtQPTP9f7Rtf/Wc0zq18596/OfD1n5pjf+NRc4zjFcbiZ1m2Mw9TZxiF6XxL8XtvN4Ftazm9vf/frS1sUrjWK0+bY3Xfvv2xHpj7197zS2sbpee/1qNq2bZzjOa5z81zNuX2vquMfesbpe/trGqZpjH3uWAAQAUJMQAMBsWgwFqMzB9CpM4dgcwGhbTNCBgM7dY8z0QNTZHT7BUixtgoCmouAUYFAKRgFgkgAAAwDgEUwzANAcO7iEwCq2xRphqHb/+5LE8ANZagcCL2TJyx5A4Qq68AAeWrgECDBsRQRFlWmMhqPipymMrcKySaexxFHmJy6WQVYfh3HKj8Ds6dVgTNHXdeIySliMCNe+blbXqd/KVw3mi8y+dR96ZqUCzETltPekMMPC0WF00m5G8qsjp5dIKZ+4/J4hhPMbxk9uZlkvh6/jLtS6T9noZlleNzM1apGt+7CwkdfONPpLpNT0rivtF6d5JRejlihnmuTMIf3OWsl7KKKapZHQ3IBmnFlUchyHaOIzN+Syuo2SUVYPlNqCn+n4xG78SrR1lD/QTSyWlcKHJychjdSVSWMwDAM3EY7Rf/////4vzXlEEQJGHKsO7LsZ6U2J2PwPQf/////wNDUARKBH5g6tXeyKSKCcnRpY3DcYAAEAAAMEoLwyQhqjAOAaMLkNqt00SR7TGnEwMCcLkwGAN/0YLQF4kEeYBQBxgMgDf5zDxADC4wy5TXmbBm6JJimNECMEY0V/+ZUKbI8RFS75hwiwRgQhhQ3//mSGBgiSmIDAYQ8RaowYaYQy///4FAgIFCFcICDBAACE//uSxO0AK+Iu+xnsAAT7PuBXPaAAsrSBICGWxf///q8USLIIaMqLIIUF1n1hhHpwYQrd////69i6hehbyJiOCcatiVjSXVaU3Fpsebiy2x/////+jW3RSxAe2JliKcPPIim67osRh10V2u7ALDWcx1hv///////DiG7T48oOzeXsjTHhtmap3fdFMdYWZaysLddlhtaIrlpqFlMSp//////////3Hh1Qdf8HMPUvasytPttG5svXpBLO1LJlr//////7WYlRuzEotEYCfqZiTvX4k5UPRJynekxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqv/7ksQ5A8AAAaQcAAAgAAA0gAAABKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo="
     };
@@ -1824,8 +1833,8 @@ function parseUserInfo(elem) {
     let accountMp = elem.querySelector("#header-account-tab-pm");
     let accountNotif = elem.querySelector("#header-account-tab-notif");
 
-    let mp = parseInt(accountMp.getAttribute("data-val"));
-    let notif = parseInt(accountNotif.getAttribute("data-val"));
+    let mp = parseInt(accountMp?.getAttribute("data-val")) || 0;
+    let notif = parseInt(accountNotif?.getAttribute("data-val")) || 0;
 
     let avatar = elem.querySelector(".headerAccount__avatar").style.backgroundImage.slice(5, -2).replace("/avatar-md/", "/avatar/");
     let author = elem.querySelector(".headerAccount__pseudo").textContent.trim();
@@ -1996,10 +2005,15 @@ function getPanelHtml() {
                         <div><strong><a title="Ouvrir le topic" id="jvchat-topic-title"></a></strong></div>
                         <span id="jvchat-topic-nb-connected"></span>
                         <span id="jvchat-topic-nb-messages"></span>
-                        <label id="jvchat-turbo" title="Actualise la liste des messages plus rapidement">
+                        <label id="jvchat-turbo" class="jvchat-main-switch" title="Actualise la liste des messages plus rapidement">
                             <input id="jvchat-turbo-checkbox" type="checkbox">
                             <i></i>
-                            <span id="jvchat-turbo-span">Mode Turbo</span>
+                            <span class="jvchat-main-switch-span" id="jvchat-turbo-span">Mode Turbo</span>
+                        </label>
+                        <label id="jvchat-eco-mode" class="jvchat-main-switch" title="Rafraîchissement lent sans notifs sur les onglets inactifs (Evite 403)">
+                            <input id="jvchat-eco-mode-checkbox" type="checkbox">
+                            <i></i>
+                            <span class="jvchat-main-switch-span" id="jvchat-eco-mode-span">Mode NO 403 </span>
                         </label>
                     </div>
                 </div>
@@ -2195,6 +2209,8 @@ function clearPage(document) {
         document.getElementById("page-messages-forum").classList.add("jvchat-legacy-mode");
     }
 
+    document.getElementById("jvchat-eco-mode-checkbox").checked = configuration["eco_mode"];
+    document.getElementById("jvchat-eco-mode-checkbox").addEventListener("change", tryCatch(toggleEcoModeOption));
 
     document.getElementById("jvchat-risi-reduce-range").value = configuration["risibank_height"];
     document.getElementById("jvchat-risi-reduce-span").innerHTML = `${configuration["risibank_height"]} px`;
@@ -2306,6 +2322,14 @@ function scheduleTurboWarningDelay() {
 
 function toggleTurbo(event) {
     let checked = document.getElementById("jvchat-turbo-checkbox").checked;
+
+    // GUARD : IMPOSSIBLE D'ACTIVER TURBO TANT QUE ÉCO EST ACTIF
+    if (checked && configuration["eco_mode"]) {
+        document.getElementById("jvchat-turbo-checkbox").checked = false;
+        alert("Mode Turbo indisponible tant que le Mode no 403 est actif.");
+        return;
+    }
+
     updateIntervalIdx = 2;
     if (!checked) {
         turboActivated = false;
@@ -2322,7 +2346,7 @@ function toggleTurbo(event) {
             saveConfig();
             alert(
                 "Attention : le mode turbo va multiplier le nombre de requêtes effectuées pour récupérer les nouveaux messages.\n\n" +
-                "Cependant, si trop de requêtes sont effecutées par minute, JVC va délibérement ralentir votre connexion.\n\n" +
+                "Cependant, si trop de requêtes sont effecutées par minute, JVC va délibérement bloqué votre connexion.\n\n" +
                 "N'activez le mode turbo que si vous participez à un quiz et qu'une question est sur le point d'être posée."
             );
         }
@@ -2350,6 +2374,19 @@ function toggleLegacyModeOption(event) {
     configuration["legacy_mode"] = checked;
     saveConfig();
     document.getElementById("page-messages-forum").classList.toggle("jvchat-legacy-mode");
+}
+
+function toggleEcoModeOption(event) {
+    let checked = document.getElementById("jvchat-eco-mode-checkbox").checked;
+    configuration["eco_mode"] = checked;
+    saveConfig();
+    updateIntervalIdx = 2;
+
+    // Si on active le mode éco et que le turbo est actif → couper le turbo (contradictoires)
+    if (checked && turboActivated) {
+        document.getElementById("jvchat-turbo-checkbox").checked = false;
+        toggleTurbo();
+    }
 }
 
 function toggleHideMosaicOption(event) {
@@ -2524,11 +2561,9 @@ function postJvcMessage() {
         postingMessage = false;
     }
 
-    // Allongement du Timeout. Les serveurs eco + de JVC . Peuvent mettre 15 secondes à repondre en 2k26 .
-    // Permet de laisser la requete en pending plus longtemps (20/15secondes) et bloque le retry suivant (Clara).
     let timeout = 20000;
     if (turboActivated) {
-        timeout = 15000; // (Ancien delais turbo) timeout = 5000; 
+        timeout = 5000;
     }
 
     postingMessage = true;
@@ -3438,6 +3473,15 @@ function updateMessages(page, goToLast) {
         return;
     }
 
+    // Mode eco (XHR natif) : pause 5s avant retry si l'onglet est en arrière-plan 
+    // pour Eviter le 429 Cloudflare
+    if (configuration["eco_mode"] && document.hidden) {
+        currentTimeoutId = setTimeout(tryCatch(function () {
+            updateMessages(page, goToLast);
+        }), 5000);
+        return;
+    }
+
     let timestamp = getTimestamp();
 
     function scheduleNextUpdate(interval, p, goLast) {
@@ -3451,7 +3495,10 @@ function updateMessages(page, goToLast) {
         let parsed = parsePage(res, timestamp);
         let lastPage = parsed.lastPage;
         let currPage = parsed.page;
-        let interval = turboActivated ? configuration["turbo_delay"] : updateIntervals[updateIntervalIdx] * 1000;
+
+        // ecoMode => Switch Tableau intervales fast // eco
+        let currentIntervals = configuration["eco_mode"] ? ecoUpdateIntervals : fastUpdateIntervals;
+        let interval = turboActivated ? configuration["turbo_delay"] : currentIntervals[updateIntervalIdx] * 1000;
 
         if (page < lastPage && goToLast) {
             updateMessages(page + 1, true);
@@ -3470,6 +3517,23 @@ function updateMessages(page, goToLast) {
             scheduleNextUpdate(turboActivated ? configuration["turbo_delay"] : 10000, page, true);
             return
         }
+
+        // AUTO-SWITCH VERS MODE ECO EN CAS DE 403 => RETRY
+        if (code === 403 && !configuration["eco_mode"]) {
+            configuration["eco_mode"] = true;
+            saveConfig();
+            document.getElementById("jvchat-eco-mode-checkbox").checked = true;
+            if (turboActivated) {
+                // Disable le bouton Turbo
+                document.getElementById("jvchat-turbo-checkbox").checked = false;
+                toggleTurbo();
+            }
+            updateIntervalIdx = 2;
+            addAlertbox("warning", "Bascule auto en Mode no 403");
+            scheduleNextUpdate(1000, page, true);
+            return;
+        }
+
         if (!isError) {
             isError = true;
             isLocked = false;
@@ -3484,11 +3548,9 @@ function updateMessages(page, goToLast) {
         scheduleNextUpdate(turboActivated ? configuration["turbo_delay"] : 5000, page, true);
     }
 
-    // Allongement du Timeout. Les serveurs eco + de JVC . Peuvent mettre 15 secondes à repondre en 2k26 .
-    // Permet de laisser la requete en pending plus longtemps (20/15secondes) et bloque le retry suivant (Clara).
-    let timeout = 20000; // (Ancien delais classique) let timeout = 10000;
+    let timeout = 10000;
     if (turboActivated) {
-        timeout = 15000; // (Ancien delais turbo) timeout = 5000;
+        timeout = 5000;
     }
 
     fetchingMessages = true;
@@ -3809,88 +3871,18 @@ function bindJVChatButton(document) {
     }
 }
 
-//#OFFFORVPN:REMOVE-START
+
 function request(mode, url, callbackSuccess, callbackError, callbackTimeout, data, json, timeout, nocache) {
-    // Utilisation GM.xmlHttpRequest pour header "Sec-Fetch"
-    // IMMENSE MERCI À SOPHUS-CH !!
-    json = !!json;
-
-    const headers = {};
-
-    let resType;
-    if (json) {
-        resType = "json";
-
-        headers["Accept"] = "application/json";
-        headers["x-requested-with"] = "XMLHttpRequest";
+    if (configuration["eco_mode"] || json) {
+        // EN MODE ECO LES REQUETTES HTML + TOUTES LES REQ AJAX PARTENT EN NATIVE.
+        requestNative(mode, url, callbackSuccess, callbackError, callbackTimeout, data, json, timeout, nocache);
     } else {
-        resType = "html";
-
-        headers["Accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7";
-        headers["Sec-Fetch-Dest"] = "document";
-        headers["Sec-Fetch-Mode"] = "navigate";
-        headers["Sec-Fetch-Site"] = "same-origin";
-        headers["Sec-Fetch-User"] = "?1";
-        headers["Upgrade-Insecure-Requests"] = "1";
-        headers["Priority"] = "u=0, i";
+        // LE RESTE VIA GM
+        requestGM(mode, url, callbackSuccess, callbackError, callbackTimeout, data, json, timeout, nocache);
     }
+}
 
-    if (nocache) {
-        headers["Cache-Control"] = "no-cache, no-store, must-revalidate";
-    }
-
-    if (data === undefined) {
-        data = null;
-    }
-
-    GM.xmlHttpRequest({
-        method: mode,
-        url: url,
-        headers: headers,
-        data: data,
-        timeout: timeout,
-
-        cookiePartition: { topLevelSite: location.origin }, /* Cookies envoyés à Back JS dans TamperMonkey */
-
-        onload: tryCatch(function xhrOnLoad(res) {
-            console.log(`JVChat request ${mode} ${res.status} ${resType} ${url}`);
-            if (res.status !== 200) {
-                callbackError(`La requête a retourné une erreur (${res.status}) : ${res.statusText}`, res.status);
-                return;
-            }
-            let resParsed;
-            try {
-                resParsed = json ? JSON.parse(res.responseText) : new DOMParser().parseFromString(res.responseText, "text/html");
-            } catch (e) {
-                callbackError(`Réponse invalide du serveur (${e.message})`, res.status);
-                return;
-            }
-            callbackSuccess(resParsed, res.finalUrl);
-        }),
-
-        onerror: tryCatch(function xhrOnError(res) {
-            console.log(`JVChat request ${mode} ERROR ${res.status} ${resType} ${url}`);
-            callbackError(`La requête a échoué (${res.status}): ${res.statusText}`, res.status);
-        }),
-
-        ontimeout: tryCatch(function xhrOnTimeout() {
-            console.log(`JVChat request ${mode} TIMEOUT ${resType} ${url}`);
-            callbackTimeout(`La délai d'attente de la requête a expiré`);
-        }),
-
-        onabort: tryCatch(function xhrOnAbort() {
-            console.log(`JVChat request ${mode} ABORT ${resType} ${url}`);
-            if (!leavingTopic) {
-                callbackTimeout(`La requête a été interrompue pour une raison inconnue`);
-            }
-        })
-    });
-};
-// #OFFFORVPN:REMOVE-END
-
-/* #FORVPN:UNCOMMENT
-
-function request(mode, url, callbackSuccess, callbackError, callbackTimeout, data, json, timeout, nocache) {
+function requestNative(mode, url, callbackSuccess, callbackError, callbackTimeout, data, json, timeout, nocache) {
     json = !!json;
     let xhr = new XMLHttpRequest();
     xhr.timeout = timeout;
@@ -3938,7 +3930,83 @@ function request(mode, url, callbackSuccess, callbackError, callbackTimeout, dat
     xhr.send(data);
 };
 
-#FORVPN:UNCOMMENT */
+function requestGM(mode, url, callbackSuccess, callbackError, callbackTimeout, data, json, timeout, nocache) {
+    // Utilisation GM.xmlHttpRequest pour header "Sec-Fetch"
+    // IMMENSE MERCI À SOPHUS-CH !!
+    json = !!json;
+
+    const headers = {};
+
+    let resType;
+    if (json) {
+        resType = "json";
+
+        headers["Accept"] = "application/json";
+        headers["x-requested-with"] = "XMLHttpRequest";
+    } else {
+        resType = "html";
+
+        headers["Accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7";
+        headers["Sec-Fetch-Dest"] = "document";
+        headers["Sec-Fetch-Mode"] = "navigate";
+        headers["Sec-Fetch-Site"] = "same-origin";
+        headers["Sec-Fetch-User"] = "?1";
+        headers["Upgrade-Insecure-Requests"] = "1";
+        headers["Priority"] = "u=0, i";
+    }
+
+    if (nocache) {
+        headers["Cache-Control"] = "no-cache, no-store, must-revalidate";
+    }
+
+    if (data === undefined) {
+        data = null;
+    }
+
+    GM.xmlHttpRequest({
+        method: mode,
+        url: url,
+        headers: headers,
+        data: data,
+        timeout: timeout,
+
+        cookiePartition: { topLevelSite: location.origin }, /* Cookies envoyés à Back JS dans TamperMonkey */
+
+        onload: tryCatch(function xhrOnLoad(res) {
+            console.log(`JVChat GM request ${mode} ${res.status} ${resType} ${url}`);
+            if (res.status !== 200) {
+                callbackError(`La requête a retourné une erreur (${res.status}) : ${res.statusText}`, res.status);
+                return;
+            }
+            let resParsed;
+            try {
+                resParsed = json ? JSON.parse(res.responseText) : new DOMParser().parseFromString(res.responseText, "text/html");
+            } catch (e) {
+                callbackError(`Réponse invalide du serveur (${e.message})`, res.status);
+                return;
+            }
+            callbackSuccess(resParsed, res.finalUrl);
+        }),
+
+        onerror: tryCatch(function xhrOnError(res) {
+            console.log(`JVChat GM request ${mode} ERROR ${res.status} ${resType} ${url}`);
+            callbackError(`La requête a échoué (${res.status}): ${res.statusText}`, res.status);
+        }),
+
+        ontimeout: tryCatch(function xhrOnTimeout() {
+            console.log(`JVChat GM request ${mode} TIMEOUT ${resType} ${url}`);
+            callbackTimeout(`La délai d'attente de la requête a expiré`);
+        }),
+
+        onabort: tryCatch(function xhrOnAbort() {
+            console.log(`JVChat GM request ${mode} ABORT ${resType} ${url}`);
+            if (!leavingTopic) {
+                callbackTimeout(`La requête a été interrompue pour une raison inconnue`);
+            }
+        })
+    });
+};
+
 
 // On copie/colle le code de TopicLive et on se sent développeur :)
 function makeFavicon() {
