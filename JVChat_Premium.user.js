@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.0.001
+// @version        0.3.0.010
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -2814,7 +2814,7 @@ function openReport(bloc) {
     function onSuccess(res) {
 
         // URL DE SIGNALEMENT DANS LE JSON DU MESSAGE
-        let reportAction = res.items[0]?.actions.report;
+        let reportAction = res.items?.[0]?.actions.report;
         if (reportAction === undefined) {
             return addAlertbox("warning", "Signalement indisponible pour ce message");
         }
@@ -2822,7 +2822,7 @@ function openReport(bloc) {
 
         // BOUTON NATIF REPORT
         let nativeReportBtn = document.querySelector("i.icon-signaler")?.closest(".messageUser__action");
-        if (nativeReportBtn === undefined) {
+        if (!nativeReportBtn) {
             return addAlertbox("warning", "Signalement indisponible");
         }
 
@@ -2833,7 +2833,7 @@ function openReport(bloc) {
             reactFiber = reactFiber.return;
         }
 
-        if (!reactFiber) {
+        if (!reactFiber || reactFiber.memoizedProps.icon !== "signaler") {
             return addAlertbox("warning", "Signalement indisponible");
         }
 
