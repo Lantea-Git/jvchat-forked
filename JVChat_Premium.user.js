@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.0.010
+// @version        0.3.0.020
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -3078,7 +3078,7 @@ function makeMessage(message) {
         } else {
             // Citation sans pseudo : l'en-tête contient la date d'un de mes messages
             for (let myDate of myMessageWithDates) {
-                if (cleanMessageText.includes("le " + myDate + ":")) {
+                if (cleanMessageText.includes("le " + myDate + " :")) {
                     isQuotingMe = true;
                 }
             }
