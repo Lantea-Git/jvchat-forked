@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.2.9.960
+// @version        0.2.9.990
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -887,7 +887,8 @@ hr.jvchat-ruler:first-of-type {
     cursor: pointer;
 }
 
-.jvchat-main-switch {
+#jvchat-turbo,
+#jvchat-eco-mode {
     display: inline-block;
     cursor: pointer;
     margin-top: 0.3rem;
@@ -895,7 +896,8 @@ hr.jvchat-ruler:first-of-type {
     position: relative;
 }
 
-.jvchat-main-switch i {
+#jvchat-turbo i,
+#jvchat-eco-mode i {
     position: relative;
     display: inline-block;
     margin-right: 0.5rem;
@@ -911,7 +913,8 @@ hr.jvchat-ruler:first-of-type {
     transition: all 0.3s linear;
 }
 
-.jvchat-main-switch i::before {
+#jvchat-turbo i::before,
+#jvchat-eco-mode i::before {
     content: "";
     position: absolute;
     left: 0;
@@ -927,7 +930,8 @@ hr.jvchat-ruler:first-of-type {
     transition: all 0.25s linear;
 }
 
-.jvchat-main-switch i::after {
+#jvchat-turbo i::after,
+#jvchat-eco-mode i::after {
     content: "";
     position: absolute;
     left: 0;
@@ -944,16 +948,19 @@ hr.jvchat-ruler:first-of-type {
     transition: all 0.2s ease-in-out;
 }
 
-.jvchat-main-switch:active i::after {
+#jvchat-turbo:active i::after,
+#jvchat-eco-mode:active i::after {
     width: 28px;
     transform: translate3d(2px, 2px, 0);
 }
 
-.jvchat-main-switch:active input:checked + i::after {
+#jvchat-turbo:active input:checked + i::after,
+#jvchat-eco-mode:active input:checked + i::after {
     transform: translate3d(16px, 2px, 0);
 }
 
-.jvchat-main-switch input {
+#jvchat-turbo input,
+#jvchat-eco-mode input {
     display: none;
 }
 
@@ -964,15 +971,18 @@ hr.jvchat-ruler:first-of-type {
     background-color: #7f7f7f;
 }
 
-.jvchat-main-switch input:checked + i::before {
+#jvchat-turbo input:checked + i::before,
+#jvchat-eco-mode input:checked + i::before {
     transform: translate3d(18px, 2px, 0) scale3d(0, 0, 0);
 }
 
-.jvchat-main-switch input:checked + i::after {
+#jvchat-turbo input:checked + i::after,
+#jvchat-eco-mode input:checked + i::after {
     transform: translate3d(22px, 2px, 0);
 }
 
-.jvchat-main-switch-span {
+#jvchat-turbo-span,
+#jvchat-eco-mode-span {
     position: absolute;
     margin-top: 4px;
 }
@@ -2028,16 +2038,15 @@ function getPanelHtml() {
                         <div><strong><a title="Ouvrir le topic" id="jvchat-topic-title"></a></strong></div>
                         <span id="jvchat-topic-nb-connected"></span>
                         <span id="jvchat-topic-nb-messages"></span>
-                        <label id="jvchat-turbo" class="jvchat-main-switch" title="Actualise la liste des messages plus rapidement">
+                        <label id="jvchat-turbo" title="Actualise la liste des messages plus rapidement">
                             <input id="jvchat-turbo-checkbox" type="checkbox">
                             <i></i>
-                            <span id="jvchat-turbo-span" class="jvchat-main-switch-span">Mode Turbo</span>
+                            <span id="jvchat-turbo-span">Mode Turbo</span>
                         </label>
-                        <label id="jvchat-eco-mode" class="jvchat-main-switch" title="Rafraîchissement plus lent pour EVITER LES 403. \nLe mode ECO va ralentir le nombre de requêtes \net stopper les notifs en arrière-plan.">
+                        <label id="jvchat-eco-mode" title="Rafraîchissement plus lent pour EVITER LES 403. \nLe mode ECO va ralentir le nombre de requêtes \net stopper les notifs en arrière-plan.">
                             <input id="jvchat-eco-mode-checkbox" type="checkbox">
                             <i></i>
-                            <span id="jvchat-eco-mode-span" class="jvchat-main-switch-span">Mode Eco</span>
-                            <!-- <p class="jvchat-main-switch-info">Le mode ECO NO 403 va stopper les notifs en arrière-plan et ralentir le nombre de requêtes. </p> -->
+                            <span id="jvchat-eco-mode-span">Mode Eco</span>
                         </label>
                     </div>
                 </div>
@@ -3004,18 +3013,18 @@ function makeMessage(message) {
     if (currentUser.author !== undefined) {
         let myPseudo = currentUser.author.toLowerCase();
         let messageAuthor = message.author.toLowerCase();
-        let messageText = content.textContent.toLowerCase();
+        let cleanMessageText = content.textContent.toLowerCase().replace(/\u200d/g, "");
 
         if (messageAuthor === myPseudo) {
             // Mon message : on retient sa date
             myMessageDates.push(message.dateString.toLowerCase());
-        } else if (messageText.includes(myPseudo + " a écrit")) {
+        } else if (cleanMessageText.includes(myPseudo + " a écrit")) {
             // Citation avec mon pseudo dans l'en-tête
             isQuotingMe = true;
         } else {
             // Citation sans pseudo : l'en-tête contient la date d'un de mes messages
             for (let myDate of myMessageDates) {
-                if (messageText.includes("le " + myDate)) {
+                if (cleanMessageText.includes("le " + myDate)) {
                     isQuotingMe = true;
                 }
             }
