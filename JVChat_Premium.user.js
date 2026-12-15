@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.2.9.395
+// @version        0.2.9.500
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -457,6 +457,16 @@ label {
     display: flex;
     margin-bottom: 0.35rem;
 }
+
+/* Quote
+.jvchat-message.jvchat-mentioned,
+#jvchat-main .jvchat-message.deboucled-message-quoted {
+    margin: -0.25rem -0.5rem 0.1rem -0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.3rem;
+    background-color: rgba(218, 70, 11, 0.13) !important;
+}
+*/
 
 .jvchat-bloc-message {
     animation-duration: 0.5s;
@@ -1458,6 +1468,7 @@ let firstMessageId = undefined;
 let firstMessageDate = undefined;
 let lastEditionTime = {};  // id => [timestamp, edition, deleted]
 let messagesByPage = {};
+let myMessageDates = []; //DATE My MSG
 let userConnected = undefined;
 
 //let updateIntervals = [2, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 10, 10, 10, 10, 10, 10, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 30, 30, 30, 30, 30, 30, 30, 30, 60];
@@ -1474,7 +1485,6 @@ let ecoUpdateIntervals = [10, 12, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 20
 let transisitions = [0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 19, 19, 19, 19, 19, 19, 19, 19, 31];
 let updateIntervalIdx = 2;
 let updateIntervalMax = ecoUpdateIntervals.length - 1;
-
 let isLocked = false;
 let isError = false;
 let isAlert = false;
@@ -2990,9 +3000,31 @@ function makeMessage(message) {
 
     let msgHref = `<a href="/forums/message/${id}" target="_blank" class="${message.classUser}" title="Ouvrir le Message">${author}</a>`;
 
+    // AJOUTE LA DATE ET LIT LE HEADER POUR VOIR SI ON A ÉTÉ CITÉ
+    let authorQuoted = false;
+    if (currentUser.author !== undefined) {
+        let pseudoAuthor = currentUser.author.toLowerCase();
+        let textMsg = content.textContent.toLowerCase();
+        if (message.author.toLowerCase() === pseudoAuthor) {
+            // Mes message : on retient sa date
+            myMessageDates.push(message.dateString.toLowerCase());
+        } else if (textMsg.includes(pseudoAuthor + " a écrit")) {
+            // Citation avec mon pseudo
+            authorQuoted = true;
+        } else {
+            // Citation sans pseudo : l'en-tête contient la date d'un de mes messages
+            for (let date of myMessageDates) {
+                if (textMsg.includes("le " + date)) {
+                    authorQuoted = true;
+                }
+            }
+        }
+    }
+    let clsAuthorQuoted = authorQuoted ? "jvchat-mentioned" : "";
+
     let html =
         `<div class="jvchat-bloc-message">
-            <div class="jvchat-message" jvchat-id=${id}>
+            <div class="jvchat-message ${clsAuthorQuoted}" jvchat-id=${id}>
                 <div>
                     <a ${authorAvatarHidden} ${authorHref} target="_blank" ${authorTitle}>
                         <div class="jvchat-bloc-avatar jvchat-rounded" style="background-image: url(${avatar})"></div>
@@ -4143,6 +4175,8 @@ function reverseMessage(node, isInit, isUl) {
                 if (classList.contains("message__spoil")) {
                     quote += "<spoil>" + reverseMessage(child) + "</spoil>";
                 } else if (classList.contains("message__spoilContent")) {
+                    quote += reverseMessage(child);
+                } else if (classList.contains("jvchat-mention")) {
                     quote += reverseMessage(child);
                 }
                 break;
