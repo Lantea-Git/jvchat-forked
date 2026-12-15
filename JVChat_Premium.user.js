@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.2.9.990
+// @version        0.2.9.995
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -1476,7 +1476,7 @@ let firstMessageId = undefined;
 let firstMessageDate = undefined;
 let lastEditionTime = {};  // id => [timestamp, edition, deleted]
 let messagesByPage = {};
-let myMessageDates = []; //DATE My MSG
+let myMessageWithDates = []; //DATE My MSG
 let userConnected = undefined;
 
 //let updateIntervals = [2, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 10, 10, 10, 10, 10, 10, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 30, 30, 30, 30, 30, 30, 30, 30, 60];
@@ -3017,14 +3017,14 @@ function makeMessage(message) {
 
         if (messageAuthor === myPseudo) {
             // Mon message : on retient sa date
-            myMessageDates.push(message.dateString.toLowerCase());
+            myMessageWithDates.push(message.dateString.toLowerCase());
         } else if (cleanMessageText.includes(myPseudo + " a écrit")) {
             // Citation avec mon pseudo dans l'en-tête
             isQuotingMe = true;
         } else {
             // Citation sans pseudo : l'en-tête contient la date d'un de mes messages
-            for (let myDate of myMessageDates) {
-                if (cleanMessageText.includes("le " + myDate)) {
+            for (let myDate of myMessageWithDates) {
+                if (cleanMessageText.includes("le " + myDate + ":")) {
                     isQuotingMe = true;
                 }
             }
