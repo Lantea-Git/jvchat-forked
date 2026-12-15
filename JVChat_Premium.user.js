@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.0.020
+// @version        0.3.0.030
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -2833,7 +2833,7 @@ function openReport(bloc) {
             reactFiber = reactFiber.return;
         }
 
-        if (!reactFiber || reactFiber.memoizedProps.icon !== "signaler") {
+        if (!reactFiber || reactFiber.memoizedProps.icon !== "signaler" || typeof reactFiber.memoizedProps.action.url !== "string") {
             return addAlertbox("warning", "Signalement indisponible");
         }
 
