@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.0.030
+// @version        0.3.1.001
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -1777,7 +1777,7 @@ function getLastPage(document) {
     return lastPage;
 }
 
-function parseMessage(elem) {
+function parseMessage(elem, elemPayload) {
     // New JVC structure: div.messageUser#message-XXXXXXX
     // let isNewStructure = elem.classList.contains("messageUser");
 
@@ -1810,9 +1810,11 @@ function parseMessage(elem) {
         edited = msgEdited.match(/Message édité le .*? à (.*?) par/i)?.[1];
     }
 
+    let signalerUrl = elemPayload?.actions?.report?.url || "";
+
     return {
         author: author, dateString: date, date: parseDate(date), avatar: avatar, edited: edited,
-        id: id, content: content, blacklisted: blacklisted, classUser: classUser
+        id: id, content: content, blacklisted: blacklisted, signaler: signalerUrl, classUser: classUser
     };
 
 
@@ -2807,50 +2809,32 @@ function requestDelete(bloc) {
 
 function openReport(bloc) {
 
-    let id = parseInt(bloc.getAttribute("jvchat-id"));
-
-    let url = `https://www.jeuxvideo.com/forums/list_messages/?ids=${id}`;
-
-    function onSuccess(res) {
-
-        // URL DE SIGNALEMENT DANS LE JSON DU MESSAGE
-        let reportAction = res.items?.[0]?.actions.report;
-        if (reportAction === undefined) {
-            return addAlertbox("warning", "Signalement indisponible pour ce message");
-        }
-        let reportUrl = reportAction.url;
-
-        // BOUTON NATIF REPORT
-        let nativeReportBtn = document.querySelector("i.icon-signaler")?.closest(".messageUser__action");
-        if (!nativeReportBtn) {
-            return addAlertbox("warning", "Signalement indisponible");
-        }
-
-        // REMONTE ARBRE REACT
-        let reactFiberKey = Object.keys(nativeReportBtn).find(key => key.startsWith("__reactFiber$"));
-        let reactFiber = nativeReportBtn[reactFiberKey];
-        while (reactFiber && reactFiber.memoizedProps?.action === undefined) {
-            reactFiber = reactFiber.return;
-        }
-
-        if (!reactFiber || reactFiber.memoizedProps.icon !== "signaler" || typeof reactFiber.memoizedProps.action.url !== "string") {
-            return addAlertbox("warning", "Signalement indisponible");
-        }
-
-        // REMPLACE URL DU BOUTON NATIF + CLICK
-        reactFiber.memoizedProps.action.url = reportUrl;
-        nativeReportBtn.click();
+    // URL DE SIGNALEMENT POSEE SUR LE BOUTON PAR makeMessage
+    let reportUrl = bloc.querySelector(".jvchat-signal")?.dataset.signal;
+    if (!reportUrl) {
+        return addAlertbox("warning", "Signalement indisponible pour ce message");
     }
 
-    function onError(err, _) {
-        addAlertbox("danger", err);
+    // BOUTON NATIF REPORT
+    let nativeReportBtn = document.querySelector("i.icon-signaler")?.closest(".messageUser__action");
+    if (!nativeReportBtn) {
+        return addAlertbox("warning", "Signalement indisponible");
     }
 
-    function onTimeout(err) {
-        addAlertbox("warning", err);
+    // REMONTE ARBRE REACT
+    let reactFiberKey = Object.keys(nativeReportBtn).find(key => key.startsWith("__reactFiber$"));
+    let reactFiber = nativeReportBtn[reactFiberKey];
+    while (reactFiber && reactFiber.memoizedProps?.action === undefined) {
+        reactFiber = reactFiber.return;
     }
 
-    request("GET", url, onSuccess, onError, onTimeout, undefined, true, 5000, false);
+    if (!reactFiber || reactFiber.memoizedProps.icon !== "signaler" || typeof reactFiber.memoizedProps.action?.url !== "string") {
+        return addAlertbox("warning", "Signalement indisponible");
+    }
+
+    // REMPLACE URL DU BOUTON NATIF + CLICK
+    reactFiber.memoizedProps.action.url = reportUrl;
+    nativeReportBtn.click();
 }
 
 function countLines(text) {
@@ -2900,7 +2884,7 @@ function postMessageIfEnter(event) {
     }
 }
 
-function getMessages(document) {
+function getMessages(document, payload) {
     // New structure: div.messageUser#message-XXXXXXX
 
 
@@ -2909,7 +2893,9 @@ function getMessages(document) {
     let messages = [];
     for (let bloc of blocMessages) {
         if (bloc.children.length === 0) continue; //Bloc blacklist Ignore No DOM Avoid crash
-        messages.push(parseMessage(bloc));
+        let blocId = parseInt(bloc.id.split("-").pop());
+        let blocPayload = payload?.listMessage?.find(msg => msg.id === blocId);
+        messages.push(parseMessage(bloc, blocPayload));
     }
     return messages;
 }
@@ -3086,7 +3072,7 @@ function makeMessage(message) {
     }
     let classesAuthorQuoted = isQuotingMe ? "jvchat-mentioned" : "";
 
-    let signalerSpan = `<span class="jvchat-picto jvchat-signal"title="Signaler"></span>`
+    let signalerSpan = `<span class="jvchat-picto jvchat-signal" title="Signaler" data-signal="${escapeHtml(message.signaler, true)}"></span>`;
     let signaler = (currentUser.author === undefined) || (message.author.toLowerCase() !== currentUser.author.toLowerCase()) ? signalerSpan : "";
 
     let html =
@@ -3687,11 +3673,14 @@ function checkEdited() {
     let timestamp = getTimestamp();
 
     function onSuccess(res) {
+        let payload = getPayload(res);
         let newMessages = [];
         let edited = res.querySelectorAll(".messageUser__dateEdit");
         for (let msg of edited) {
             let bloc = msg.closest(".messageUser");
-            newMessages.push(parseMessage(bloc));
+            let blocId = parseInt(bloc.id.split("-").pop());
+            let blocPayload = payload?.listMessage?.find(msg => msg.id === blocId);
+            newMessages.push(parseMessage(bloc, blocPayload));
         }
         addMessages(newMessages, true, timestamp, false);
         findDeletedMessages(res, timestamp);
@@ -3798,7 +3787,7 @@ function parsePage(res, requestTimestamp) {
         freshDeletionHash = deletionHash;
     }
 
-    let messages = getMessages(res);
+    let messages = getMessages(res, freshPayload);
     addMessages(messages, false, requestTimestamp, false);
 
     let user = parseUserInfo(res);
