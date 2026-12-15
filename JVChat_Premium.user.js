@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.2.9.500
+// @version        0.2.9.800
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -458,15 +458,13 @@ label {
     margin-bottom: 0.35rem;
 }
 
-/* Quote
+
 .jvchat-message.jvchat-mentioned,
 #jvchat-main .jvchat-message.deboucled-message-quoted {
-    margin: -0.25rem -0.5rem 0.1rem -0.5rem;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.3rem;
-    background-color: rgba(218, 70, 11, 0.13) !important;
+    margin-left: -0.45rem;
+    padding-left: 0.45rem;
+    border-left: 0.45rem solid rgba(0, 0, 0, .2);
 }
-*/
 
 .jvchat-bloc-message {
     animation-duration: 0.5s;
@@ -1091,6 +1089,10 @@ hr.jvchat-ruler:first-of-type {
     background: #484c52 !important;
 }
 
+.jvchat-night-mode .jvchat-message.jvchat-mentioned,
+.jvchat-night-mode #jvchat-main .jvchat-message.deboucled-message-quoted {
+    border-left-color: #4f5359 !important;
+}
 .jvchat-night-mode .messageUser__msg.txt-msg blockquote.message__blockquote {
     border-left-color: #484c52 !important;
 }
@@ -3000,31 +3002,34 @@ function makeMessage(message) {
 
     let msgHref = `<a href="/forums/message/${id}" target="_blank" class="${message.classUser}" title="Ouvrir le Message">${author}</a>`;
 
-    // AJOUTE LA DATE ET LIT LE HEADER POUR VOIR SI ON A ÉTÉ CITÉ
-    let authorQuoted = false;
+
+    // RETIENT LA DATE DE MES MESSAGES ET LIT LE TEXTE POUR VOIR SI ON A ÉTÉ CITÉ
+    let isQuotingMe = false;
     if (currentUser.author !== undefined) {
-        let pseudoAuthor = currentUser.author.toLowerCase();
-        let textMsg = content.textContent.toLowerCase();
-        if (message.author.toLowerCase() === pseudoAuthor) {
-            // Mes message : on retient sa date
+        let myPseudo = currentUser.author.toLowerCase();
+        let messageAuthor = message.author.toLowerCase();
+        let messageText = content.textContent.toLowerCase();
+
+        if (messageAuthor === myPseudo) {
+            // Mon message : on retient sa date
             myMessageDates.push(message.dateString.toLowerCase());
-        } else if (textMsg.includes(pseudoAuthor + " a écrit")) {
-            // Citation avec mon pseudo
-            authorQuoted = true;
+        } else if (messageText.includes(myPseudo + " a écrit")) {
+            // Citation avec mon pseudo dans l'en-tête
+            isQuotingMe = true;
         } else {
             // Citation sans pseudo : l'en-tête contient la date d'un de mes messages
-            for (let date of myMessageDates) {
-                if (textMsg.includes("le " + date)) {
-                    authorQuoted = true;
+            for (let myDate of myMessageDates) {
+                if (messageText.includes("le " + myDate)) {
+                    isQuotingMe = true;
                 }
             }
         }
     }
-    let clsAuthorQuoted = authorQuoted ? "jvchat-mentioned" : "";
+    let classesAuthorQuoted = isQuotingMe ? "jvchat-mentioned" : "";
 
     let html =
         `<div class="jvchat-bloc-message">
-            <div class="jvchat-message ${clsAuthorQuoted}" jvchat-id=${id}>
+            <div class="jvchat-message ${classesAuthorQuoted}" jvchat-id=${id}>
                 <div>
                     <a ${authorAvatarHidden} ${authorHref} target="_blank" ${authorTitle}>
                         <div class="jvchat-bloc-avatar jvchat-rounded" style="background-image: url(${avatar})"></div>
