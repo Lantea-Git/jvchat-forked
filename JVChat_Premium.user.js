@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.016
+// @version        0.3.2.050
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -461,9 +461,8 @@ label {
 
 .jvchat-message.jvchat-mentioned,
 .jvchat-message.deboucled-message-quoted {
-    transition: all 0.3s ease;
-    background-color: rgba(139, 179, 190, .15) !important;
-    box-shadow: 0 0 0 0.35rem rgba(139, 179, 190, .15);
+    background-color: rgba(190, 139, 139, .15) !important;
+    box-shadow: 0 0 0 0.35rem rgba(190, 139, 139, .15);
 }
 
 .jvchat-bloc-message {
@@ -3049,23 +3048,26 @@ function makeMessage(message) {
     let msgHref = `<a href="/forums/message/${id}" target="_blank" class="${message.classUser}" title="Ouvrir le Message">${author}</a>`;
 
 
-    // RETIENT LA DATE DE MES MESSAGES ET LIT LE TEXTE POUR VOIR SI ON A ÉTÉ CITÉ
+    // RETIENT LA DATE DE MES MESSAGES ET LIT LES EN-TETES DES CITATIONS DE 1ER NIVEAU POUR VOIR SI ON A ÉTÉ CITÉ
     let isQuotingMe = false;
     if (currentUser.author !== undefined) {
         let myPseudo = currentUser.author.toLowerCase();
         let messageAuthor = message.author.toLowerCase();
-        let cleanMessageText = content.textContent.toLowerCase().replace(/\u200d/g, "");
 
         if (messageAuthor === myPseudo) {
-            // Mon message : on retient sa date
+            // Message User : on retient sa date
             myMessageWithDates.push(message.dateString.toLowerCase());
-        } else if (cleanMessageText.includes(myPseudo + " a écrit")) {
-            // Citation avec mon pseudo dans l'en-tête
-            isQuotingMe = true;
-        } else {
-            // Citation sans pseudo : l'en-tête contient la date d'un de mes messages
+        }
+
+        for (let quoteHeader of content.querySelectorAll(".txt-msg > blockquote > p:first-of-type")) {
+            let cleanQuoteHeader = quoteHeader.textContent.toLowerCase().replace(/\u200d/g, "");
+            if (cleanQuoteHeader.includes(myPseudo + " a écrit")) {
+                // Citation avec pseudo user dans l'en-tête
+                isQuotingMe = true;
+            }
             for (let myDate of myMessageWithDates) {
-                if (cleanMessageText.includes("le " + myDate + " :")) {
+                if (cleanQuoteHeader.includes("le " + myDate + " :")) {
+                    // Citation sans pseudo : l'en-tête contient la date d'un messages du user
                     isQuotingMe = true;
                 }
             }
