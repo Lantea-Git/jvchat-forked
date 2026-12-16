@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.006
+// @version        0.3.2.016
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -462,8 +462,8 @@ label {
 .jvchat-message.jvchat-mentioned,
 .jvchat-message.deboucled-message-quoted {
     transition: all 0.3s ease;
-    background-color: rgba(218, 135, 101, .15) !important;
-    box-shadow: 0 0 0 0.35rem rgba(218, 135, 101, .15);
+    background-color: rgba(139, 179, 190, .15) !important;
+    box-shadow: 0 0 0 0.35rem rgba(139, 179, 190, .15);
 }
 
 .jvchat-bloc-message {
