@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.001
+// @version        0.3.2.006
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -1815,7 +1815,7 @@ function parseMessage(elem, elemPayload) {
 
     return {
         author: author, dateString: date, date: parseDate(date), avatar: avatar, edited: edited,
-        id: id, content: content, jvCode: jvCode,blacklisted: blacklisted, signaler: signalerUrl, classUser: classUser
+        id: id, content: content, jvCode: jvCode, blacklisted: blacklisted, signaler: signalerUrl, classUser: classUser
     };
 
 
@@ -3096,7 +3096,6 @@ function makeMessage(message) {
                         </div>
                     </div>
                     <div class="jvchat-content">${content.outerHTML}</div>
-                    <div class="jvchat-jvcode jvchat-hide">${escapeHtml(message.jvCode)}</div>
                     <div class="jvchat-edition jvchat-hide">
                         <textarea class="jvchat-edition-textarea jvchat-textarea"></textarea>
                         <div class="jvchat-buttons jvchat-edition-buttons">
@@ -4321,15 +4320,7 @@ function reverseQuote(blocMessage) {
     let author = blocMessage.getElementsByClassName("jvchat-author")[0].textContent.trim();
     let date = blocMessage.getElementsByClassName("jvchat-date")[0].getAttribute("to-quote");
     let header = `> Le ${date} ${author} a écrit :\n`;
-
-    let jvcode = blocMessage.querySelector(".jvchat-jvcode").textContent.trim().replace(/\r\n/g, "\n");
-    let quoted = "";
-    if (jvcode !== "") {
-        quoted = "> " + jvcode.split(/\r?\n/).join("\n> ");
-    } else {
-        quoted = reverseMessage(blocMessage.getElementsByClassName("txt-msg")[0], true);
-    }
-
+    let quoted = reverseMessage(blocMessage.getElementsByClassName("txt-msg")[0], true);
     return header + quoted + '\n\n';
 }
 
