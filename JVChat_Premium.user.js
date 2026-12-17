@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.050
+// @version        0.3.2.100
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -458,9 +458,8 @@ label {
     margin-bottom: 0.35rem;
 }
 
-
-.jvchat-message.jvchat-mentioned,
-.jvchat-message.deboucled-message-quoted {
+.jvchat-root:not(.jvchat-hide-mentioned) .jvchat-message.jvchat-mentioned,
+.jvchat-root:not(.jvchat-hide-mentioned) .jvchat-message.deboucled-message-quoted {
     background-color: rgba(190, 139, 139, .15) !important;
     box-shadow: 0 0 0 0.35rem rgba(190, 139, 139, .15);
 }
@@ -1031,6 +1030,8 @@ hr.jvchat-ruler:first-of-type {
 #jvchat-risi-reduce-range,
 #jvchat-legacy-mode-checkbox,
 #jvchat-legacy-mode-span,
+#jvchat-hide-mention-checkbox,
+#jvchat-hide-mention-span,
 #jvchat-citation-checkbox,
 #jvchat-citation-span {
     cursor: pointer;
@@ -1337,8 +1338,8 @@ hr.jvchat-ruler:first-of-type {
     border-radius : 0 !important;
     margin: 0.2rem 0.5rem 0.4rem 0.5rem !important;
     line-height : normal;
-
 }
+
 .jvchat-legacy-mode .jvchat-textarea {
     background-color: var(--jv-input-bg-color);
 }
@@ -1542,6 +1543,7 @@ function defaultConfig() {
         load_images: false,
         hide_mosaic: false,
         legacy_mode: false,
+        hide_mentioned: false,
         risibank_height: 225,
         show_pseudo: true,
         eco_mode: false,
@@ -2084,6 +2086,13 @@ function getPanelHtml() {
                         </label>
                         <p>Joue un son de notification lorsqu'un nouveau message est posté et que vous êtes sur un onglet différent.</p>
                     </div>
+                    <div class="jvchat-config-option" id="jvchat-hide-mention">
+                        <label>
+                            <input id="jvchat-hide-mention-checkbox" type="checkbox">
+                            <span id="jvchat-hide-mention-span">Bloc citation normal.</span>
+                        </label>
+                        <p>Ne pas mettre en avant les blocs où vous etes cités.</p>
+                    </div>
                     <div class="jvchat-config-option" id="jvchat-legacy-mode">
                         <label>
                             <input id="jvchat-legacy-mode-checkbox" type="checkbox">
@@ -2236,6 +2245,13 @@ function clearPage(document) {
 
     document.getElementById("jvchat-play-sound-checkbox").checked = configuration["play_sound"];
     document.getElementById("jvchat-play-sound-checkbox").addEventListener("change", tryCatch(togglePlaySoundOption));
+
+
+    document.getElementById("jvchat-hide-mention-checkbox").checked = configuration["hide_mentioned"];
+    document.getElementById("jvchat-hide-mention-checkbox").addEventListener("change", tryCatch(toggleHideMentionedOption));
+    if (configuration["hide_mentioned"]) {
+        document.getElementById("page-messages-forum").classList.add("jvchat-hide-mentioned");
+    }
 
     document.getElementById("jvchat-night-mode-checkbox").checked = configuration["night_mode"];
     document.getElementById("jvchat-night-mode-checkbox").addEventListener("change", tryCatch(toggleNightModeOption));
@@ -2400,6 +2416,13 @@ function togglePlaySoundOption(event) {
     let checked = document.getElementById("jvchat-play-sound-checkbox").checked;
     configuration["play_sound"] = checked;
     saveConfig();
+}
+
+function toggleHideMentionedOption(event) {
+    let checked = document.getElementById("jvchat-hide-mention-checkbox").checked;
+    configuration["hide_mentioned"] = checked;
+    saveConfig();
+    document.getElementById("page-messages-forum").classList.toggle("jvchat-hide-mentioned");
 }
 
 function toggleNightModeOption(event) {
