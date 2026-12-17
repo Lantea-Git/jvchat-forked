@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.100
+// @version        0.3.2.120
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -458,8 +458,8 @@ label {
     margin-bottom: 0.35rem;
 }
 
-.jvchat-root:not(.jvchat-hide-mentioned) .jvchat-message.jvchat-mentioned,
-.jvchat-root:not(.jvchat-hide-mentioned) .jvchat-message.deboucled-message-quoted {
+.jvchat-root.jvchat-show-mentioned .jvchat-message.jvchat-mentioned,
+.jvchat-root.jvchat-show-mentioned .jvchat-message.deboucled-message-quoted {
     background-color: rgba(190, 139, 139, .15) !important;
     box-shadow: 0 0 0 0.35rem rgba(190, 139, 139, .15);
 }
@@ -1030,8 +1030,8 @@ hr.jvchat-ruler:first-of-type {
 #jvchat-risi-reduce-range,
 #jvchat-legacy-mode-checkbox,
 #jvchat-legacy-mode-span,
-#jvchat-hide-mention-checkbox,
-#jvchat-hide-mention-span,
+#jvchat-show-mention-checkbox,
+#jvchat-show-mention-span,
 #jvchat-citation-checkbox,
 #jvchat-citation-span {
     cursor: pointer;
@@ -1543,7 +1543,7 @@ function defaultConfig() {
         load_images: false,
         hide_mosaic: false,
         legacy_mode: false,
-        hide_mentioned: false,
+        show_mentioned: true,
         risibank_height: 225,
         show_pseudo: true,
         eco_mode: false,
@@ -2086,12 +2086,12 @@ function getPanelHtml() {
                         </label>
                         <p>Joue un son de notification lorsqu'un nouveau message est posté et que vous êtes sur un onglet différent.</p>
                     </div>
-                    <div class="jvchat-config-option" id="jvchat-hide-mention">
+                    <div class="jvchat-config-option" id="jvchat-show-mention">
                         <label>
-                            <input id="jvchat-hide-mention-checkbox" type="checkbox">
-                            <span id="jvchat-hide-mention-span">Bloc citation normal.</span>
+                            <input id="jvchat-show-mention-checkbox" type="checkbox">
+                            <span id="jvchat-show-mention-span">Blocs citation colorés.</span>
                         </label>
-                        <p>Ne pas mettre en avant les blocs où vous etes cités.</p>
+                        <p>Colorise les messages où vous etes cités.</p>
                     </div>
                     <div class="jvchat-config-option" id="jvchat-legacy-mode">
                         <label>
@@ -2247,10 +2247,10 @@ function clearPage(document) {
     document.getElementById("jvchat-play-sound-checkbox").addEventListener("change", tryCatch(togglePlaySoundOption));
 
 
-    document.getElementById("jvchat-hide-mention-checkbox").checked = configuration["hide_mentioned"];
-    document.getElementById("jvchat-hide-mention-checkbox").addEventListener("change", tryCatch(toggleHideMentionedOption));
-    if (configuration["hide_mentioned"]) {
-        document.getElementById("page-messages-forum").classList.add("jvchat-hide-mentioned");
+    document.getElementById("jvchat-show-mention-checkbox").checked = configuration["show_mentioned"];
+    document.getElementById("jvchat-show-mention-checkbox").addEventListener("change", tryCatch(toggleShowMentionedOption));
+    if (configuration["show_mentioned"]) {
+        document.getElementById("page-messages-forum").classList.add("jvchat-show-mentioned");
     }
 
     document.getElementById("jvchat-night-mode-checkbox").checked = configuration["night_mode"];
@@ -2418,11 +2418,11 @@ function togglePlaySoundOption(event) {
     saveConfig();
 }
 
-function toggleHideMentionedOption(event) {
-    let checked = document.getElementById("jvchat-hide-mention-checkbox").checked;
-    configuration["hide_mentioned"] = checked;
+function toggleShowMentionedOption(event) {
+    let checked = document.getElementById("jvchat-show-mention-checkbox").checked;
+    configuration["show_mentioned"] = checked;
     saveConfig();
-    document.getElementById("page-messages-forum").classList.toggle("jvchat-hide-mentioned");
+    document.getElementById("page-messages-forum").classList.toggle("jvchat-show-mentioned");
 }
 
 function toggleNightModeOption(event) {
