@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.140
+// @version        0.3.2.145
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -3091,8 +3091,8 @@ function makeMessage(message) {
                 userIsQuote = true;
             }
             // Citation sans pseudo / Comparaison via date user en memoire et msg
-            for (let myDate of myMessageDateForQuotes) {
-                if (cleanQuoteHeader.includes("le " + myDate + " :")) {
+            for (let myDateForQuote of myMessageDateForQuotes) {
+                if (cleanQuoteHeader.includes("le " + myDateForQuote + " :")) {
                     userIsQuote = true;
                 }
             }
