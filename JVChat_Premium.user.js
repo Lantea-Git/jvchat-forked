@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.145
+// @version        0.3.2.210
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -1779,11 +1779,11 @@ function getLastPage(document) {
     return lastPage;
 }
 
-function parseMessage(elem, elemPayload) {
+function parseMessage(elem, pagePayload) {
     // New JVC structure: div.messageUser#message-XXXXXXX
     // let isNewStructure = elem.classList.contains("messageUser");
 
-
+    // HTML
     let authorElem = elem.querySelector(".messageUser__label");
     let author = authorElem ? authorElem.textContent.trim() : "";
 
@@ -1811,6 +1811,9 @@ function parseMessage(elem, elemPayload) {
         let msgEdited = editedElem.textContent.trim();
         edited = msgEdited.match(/Message édité le .*? à (.*?) par/i)?.[1];
     }
+
+    // VIA PAYLOAD
+    let elemPayload = pagePayload?.listMessage?.find(msg => msg.id === id);
 
     let signalerUrl = elemPayload?.actions?.report?.url || "";
     let jvCode = elemPayload?.text || "";
@@ -2917,9 +2920,7 @@ function getMessages(document, payload) {
     let messages = [];
     for (let bloc of blocMessages) {
         if (bloc.children.length === 0) continue; //Bloc blacklist Ignore No DOM Avoid crash
-        let blocId = parseInt(bloc.id.split("-").pop());
-        let blocPayload = payload?.listMessage?.find(msg => msg.id === blocId);
-        messages.push(parseMessage(bloc, blocPayload));
+        messages.push(parseMessage(bloc, payload));
     }
     return messages;
 }
@@ -3706,9 +3707,7 @@ function checkEdited() {
         let edited = res.querySelectorAll(".messageUser__dateEdit");
         for (let msg of edited) {
             let bloc = msg.closest(".messageUser");
-            let blocId = parseInt(bloc.id.split("-").pop());
-            let blocPayload = payload?.listMessage?.find(msg => msg.id === blocId);
-            newMessages.push(parseMessage(bloc, blocPayload));
+            newMessages.push(parseMessage(bloc, payload));
         }
         addMessages(newMessages, true, timestamp, false);
         findDeletedMessages(res, timestamp);
