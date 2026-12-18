@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.130
+// @version        0.3.2.140
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -1482,8 +1482,8 @@ let firstMessageId = undefined;
 let firstMessageDate = undefined;
 let lastEditionTime = {};  // id => [timestamp, edition, deleted]
 let messagesByPage = {};
-let myMessageWithDates = []; //DATE My MSG
 let userConnected = undefined;
+let myMessageDateForQuotes = []; // ["18 décembre 2026 à 17:45:52" , "18 décembre 2026 à 17:46:56"]
 
 //let updateIntervals = [2, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 10, 10, 10, 10, 10, 10, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 30, 30, 30, 30, 30, 30, 30, 30, 60];
 //let transisitions = [0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 19, 19, 19, 19, 19, 19, 19, 19, 31];
@@ -1499,6 +1499,7 @@ let ecoUpdateIntervals = [10, 12, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 20
 let transisitions = [0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 19, 19, 19, 19, 19, 19, 19, 19, 31];
 let updateIntervalIdx = 2;
 let updateIntervalMax = ecoUpdateIntervals.length - 1;
+
 let isLocked = false;
 let isError = false;
 let isAlert = false;
@@ -3072,31 +3073,32 @@ function makeMessage(message) {
 
 
     // RETIENT LA DATE DE MES MESSAGES ET LIT LES EN-TETES DES CITATIONS DE 1ER NIVEAU POUR VOIR SI ON A ÉTÉ CITÉ
-    let isQuotingMe = false;
+    let userIsQuote = false;
     if (currentUser.author !== undefined) {
         let myPseudo = currentUser.author.toLowerCase();
         let messageAuthor = message.author.toLowerCase();
 
         if (messageAuthor === myPseudo) {
-            // Message User : on retient sa date
-            myMessageWithDates.push(message.dateString.toLowerCase());
+            // Message User : ADD on retient date de l'utilisateur
+            myMessageDateForQuotes.push(message.dateString.toLowerCase());
         }
 
         for (let quoteHeader of content.querySelectorAll(".txt-msg > blockquote > p:first-of-type")) {
+
+            // Citation avec pseudo user dans l'en-tête
             let cleanQuoteHeader = quoteHeader.textContent.toLowerCase().replace(/\u200d/g, "");
             if (cleanQuoteHeader.includes(myPseudo + " a écrit")) {
-                // Citation avec pseudo user dans l'en-tête
-                isQuotingMe = true;
+                userIsQuote = true;
             }
-            for (let myDate of myMessageWithDates) {
+            // Citation sans pseudo / Comparaison via date user en memoire et msg
+            for (let myDate of myMessageDateForQuotes) {
                 if (cleanQuoteHeader.includes("le " + myDate + " :")) {
-                    // Citation sans pseudo : l'en-tête contient la date d'un messages du user
-                    isQuotingMe = true;
+                    userIsQuote = true;
                 }
             }
         }
     }
-    let classesAuthorQuoted = isQuotingMe ? "jvchat-mentioned" : "";
+    let classesAuthorQuoted = userIsQuote ? "jvchat-mentioned" : "";
 
     let signalerSpan = `<span class="jvchat-picto jvchat-signal" title="Signaler" data-signal="${escapeHtml(message.signaler, true)}"></span>`;
     let signaler = (currentUser.author === undefined) || (message.author.toLowerCase() !== currentUser.author.toLowerCase()) ? signalerSpan : "";
