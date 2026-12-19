@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.210
+// @version        0.3.2.250
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -2306,12 +2306,13 @@ function clearPage(document) {
 
     //Suppression du Favicon Natif JVC
     let favs = document.querySelectorAll("link[rel='icon'], link[rel='shortcut icon']");
+    let favIco = favs[0]?.href;
     for (let fav of favs) {
         fav.remove();
     }
 
     //Set UserScript Favicon
-    favicon = makeFavicon();
+    favicon = makeFavicon(favIco);
     setFavicon("");
 
     document.addEventListener("visibilitychange", function () {
@@ -4141,7 +4142,7 @@ function requestGM(mode, url, callbackSuccess, callbackError, callbackTimeout, d
 
 
 // On copie/colle le code de TopicLive et on se sent développeur :)
-function makeFavicon() {
+function makeFavicon(favIco) {
     let canvas = document.createElement("canvas");
     canvas.width = 16;
     canvas.height = 16;
@@ -4151,7 +4152,7 @@ function makeFavicon() {
         faviconLoaded = true;
         setFavicon(faviconTextWhenLoaded);
     }
-    image.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsSAAALEgHS3X78AAABOUlEQVQ4y6XTvyvFURgG8M/3diXugliUbIqyKBYkhmuilNHAP0CyKElKwmSz8QeYGYx+Doa7YLiySMmPgQGDuJZDJ7mX8tap87zvOc953ve8b1IoFPzHknw2E+MFVBU5W0AKJ1j7dKajA/u4weovBBO4xFZMsIlO9GHvF9UdqP4EKWxgOODHP6Rdjtc4hdEoOIdDJNEDGaxE5OnvBM+oDHgwrO+2EO3fQiG/CCqj4C2uwstwgUm8BFyGEdQGZYtpzGIgFGcM2yXyH8cR5jGE5XSQ1xXJK2bdmEFNwOtoSuEA/cH5lEQVDFYTLu6G7+sN/hY0J/lsJu7lM5xH+Tag9Qc1x6jHcJLPZp5RUUL6S5F4G3KpEpdfMY063Ef+BzQiFzdST9TvdzjFTpgNaMcU3rGE669p/O84fwCTPEPYlBUpPAAAAABJRU5ErkJggg==';
+    image.src = favIco || 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsSAAALEgHS3X78AAABOUlEQVQ4y6XTvyvFURgG8M/3diXugliUbIqyKBYkhmuilNHAP0CyKElKwmSz8QeYGYx+Doa7YLiySMmPgQGDuJZDJ7mX8tap87zvOc953ve8b1IoFPzHknw2E+MFVBU5W0AKJ1j7dKajA/u4weovBBO4xFZMsIlO9GHvF9UdqP4EKWxgOODHP6Rdjtc4hdEoOIdDJNEDGaxE5OnvBM+oDHgwrO+2EO3fQiG/CCqj4C2uwstwgUm8BFyGEdQGZYtpzGIgFGcM2yXyH8cR5jGE5XSQ1xXJK2bdmEFNwOtoSuEA/cH5lEQVDFYTLu6G7+sN/hY0J/lsJu7lM5xH+Tag9Qc1x6jHcJLPZp5RUUL6S5F4G3KpEpdfMY063Ef+BzQiFzdST9TvdzjFTpgNaMcU3rGE669p/O84fwCTPEPYlBUpPAAAAABJRU5ErkJggg==';
     return { canvas: canvas, context: context, image: image };
 };
 
@@ -4167,7 +4168,7 @@ function setFavicon(txt) {
     }
 
     favicon.context.clearRect(0, 0, favicon.canvas.width, favicon.canvas.height);
-    favicon.context.drawImage(favicon.image, 0, 0);
+    favicon.context.drawImage(favicon.image, 0, 0, 16, 16);
 
     if (txt !== '') {
         let context = favicon.context;
