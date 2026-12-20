@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.261
+// @version        0.3.2.270
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -2254,7 +2254,7 @@ function clearPage(document) {
     document.getElementById("jvchat-show-mention-checkbox").checked = configuration["show_mentioned"];
     document.getElementById("jvchat-show-mention-checkbox").addEventListener("change", tryCatch(toggleShowMentionedOption));
     if (configuration["show_mentioned"]) {
-        document.getElementById("page-messages-forum").classList.add("jvchat-show-mentioned");
+        document.getElementById("jvchat-main").classList.add("jvchat-show-mentioned");
     }
 
     document.getElementById("jvchat-night-mode-checkbox").checked = configuration["night_mode"];
@@ -2427,7 +2427,7 @@ function toggleShowMentionedOption(event) {
     let checked = document.getElementById("jvchat-show-mention-checkbox").checked;
     configuration["show_mentioned"] = checked;
     saveConfig();
-    document.getElementById("page-messages-forum").classList.toggle("jvchat-show-mentioned");
+    document.getElementById("jvchat-main").classList.toggle("jvchat-show-mentioned");
 }
 
 function toggleNightModeOption(event) {
