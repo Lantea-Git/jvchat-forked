@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.270
+// @version        0.3.2.310
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -3661,7 +3661,7 @@ function updateMessages(page, goToLast) {
                 toggleTurbo();
             }
             updateIntervalIdx = 2;
-            addAlertbox("warning", "Bascule auto en Mode no 403");
+            addAlertbox("warning", "Erreur 403 : Bascule auto en Mode Eco (Désactivable)");
             scheduleNextUpdate(1000, page, true);
             return;
         }
@@ -4455,9 +4455,9 @@ function main() {
     // If buttonsNavbar already exists, init immediately
     if (document.querySelector(".buttonsNavbar")) return init();
     // Wait for React to render the buttonsNavbar
-    let observer = new MutationObserver(function (mutations, obs) {
+    let observer = new MutationObserver(() => {
         if (document.querySelector(".buttonsNavbar")) {
-            obs.disconnect();
+            observer.disconnect();
             init();
         }
     });
