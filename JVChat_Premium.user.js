@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.310
+// @version        0.3.2.320
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -1816,7 +1816,7 @@ function parseMessage(elem, pagePayload) {
     let elemPayload = pagePayload?.listMessage?.find(msg => msg.id === id);
 
     let signalerUrl = elemPayload?.actions?.report?.url || "";
-    let jvCode = elemPayload?.text || "";
+    let jvCode = (elemPayload?.text || "").replace(/\r\n/g, '\n');
 
     return {
         author: author, dateString: date, date: parseDate(date), avatar: avatar, edited: edited,
@@ -2696,6 +2696,8 @@ function submitEditmessage(bloc) {
             detectMosaic(contentTxt);
             improveImages(contentTxt);
         }
+        // MAJ du JVCode avec le texte qui vient d'etre envoye
+        bloc.querySelector(".jvchat-jv-code").textContent = textarea.value;
 
         // "édité" sert de flag dans la fonction addMessages() pour eviter une double saute.
         lastEditionTime[messageId] = [timestamp, "édité", lastEditionTime[messageId]?.[2] ?? false];
@@ -2748,13 +2750,13 @@ function requestEdit(bloc) {
 
         let blocEdition = bloc.querySelector(".jvchat-edition");
 
-        let jvcode = res.text || res.jvcode || "";
+        let jvCode = res.text || res.jvcode || "";
         let formSession = res.formSession;
         blocEdition.setAttribute("data-form", JSON.stringify(formSession));
 
         let isDown = isScrollDown();
         let textarea = bloc.querySelector(".jvchat-edition-textarea");
-        textarea.value = jvcode;
+        textarea.value = jvCode;
 
         bloc.querySelector(".jvchat-content").classList.add("jvchat-hide");
         blocEdition.classList.remove("jvchat-hide");
@@ -3125,6 +3127,7 @@ function makeMessage(message) {
                         </div>
                     </div>
                     <div class="jvchat-content">${content.outerHTML}</div>
+                    <div class="jvchat-jv-code jvchat-hide">${escapeHtml(message.jvCode)}</div>
                     <div class="jvchat-edition jvchat-hide">
                         <textarea class="jvchat-edition-textarea jvchat-textarea"></textarea>
                         <div class="jvchat-buttons jvchat-edition-buttons">
@@ -4186,169 +4189,22 @@ function setFavicon(txt) {
     document.head.insertAdjacentHTML("beforeend", icon);
 }
 
-//Transforme le HTML de JVChat en JVCode en cas de click sur le bouton citation.
-function reverseMessage(node, isInit, isUl) {
-    let quote = "";
-    let prevIsP = false;
-    let startsWithSpoil = false;
-
-    for (let child of node.childNodes) {
-        let name = child.nodeName;
-
-        switch (name) {
-            case "P": {
-                quote += reverseMessage(child) + "\n\n";
-                break;
-            }
-            case "STRONG": {
-                quote += "'''" + reverseMessage(child) + "'''";
-                break;
-            }
-            case "U": {
-                quote += "<u>" + reverseMessage(child) + "</u>";
-                break;
-            }
-            case "S": {
-                quote += "<s>" + reverseMessage(child) + "</s>";
-                break;
-            }
-            case "EM": {
-                quote += "''" + reverseMessage(child) + "''";
-                break;
-            }
-            case "BR": {
-                quote += "\n";
-                break;
-            }
-            case "UL": {
-                quote += reverseMessage(child, false, true) + "\n\n";
-                break;
-            }
-            case "OL": {
-                quote += reverseMessage(child, false, false) + "\n\n";
-                break;
-            }
-            case "LI": {
-                if (isUl === true) {
-                    quote += "* " + reverseMessage(child) + "\n";
-                } else {
-                    quote += "# " + reverseMessage(child) + "\n";
-                }
-                break;
-            }
-            case "DIV": {
-                let classList = child.classList;
-                if (classList.contains("message__spoil")) {
-                    if (quote === "") {
-                        startsWithSpoil = true;
-                    }
-                    quote += "<spoil>" + reverseMessage(child) + "</spoil>\n\n"
-                } else if (classList.contains("message__spoilContent")) {
-                    quote += reverseMessage(child);
-                } else if (classList.contains("player-contenu")) {
-                    let iframe = child.querySelector("iframe");
-                    if (iframe) {
-                        let match = iframe.src.match(/youtube\.com\/embed\/([A-Za-z0-9_-]+)/);
-                        if (match) {
-                            quote += "[[youtube:" + match[1] + "]]\n\n";
-                        }
-                    }
-                }
-                break;
-            }
-            case "SPAN": {
-                let classList = child.classList;
-                if (classList.contains("message__spoil")) {
-                    quote += "<spoil>" + reverseMessage(child) + "</spoil>";
-                } else if (classList.contains("message__spoilContent")) {
-                    quote += reverseMessage(child);
-                } else if (classList.contains("jvchat-mention")) {
-                    quote += reverseMessage(child);
-                }
-                break;
-            }
-            case "LABEL": {
-                break;
-            }
-            case "INPUT": {
-                break;
-            }
-            case "IMG": {
-                quote += child.alt;
-                break;
-            }
-            case "A": {
-                // SI UN PSEUDO EST CLIQUABLE (PLUG-IN EXTERNE / DEBOUCLED) ON SKIP
-                if (child.classList.contains("deboucled-highlighted")) {
-                    quote += reverseMessage(child);
-                } else if (child.href) {
-                    quote += child.href;
-                } else {
-                    quote += reverseMessage(child);
-                }
-                break;
-            }
-            case "PRE": {
-                quote += reverseMessage(child) + "\n\n";
-                break;
-            }
-            case "CODE": {
-                quote += "<code>" + child.textContent + "</code>";
-                break;
-            }
-            case "BLOCKQUOTE": {
-                if (prevIsP) {
-                    quote = quote.trimEnd() + "\n" + reverseMessage(child).replace(/^/gm, '> ') + "\n\n";
-                } else {
-                    quote += reverseMessage(child).replace(/^/gm, '> ') + "\n\n";
-                }
-
-                break;
-            }
-            case "#text": {
-                // The "isInit" check is to prevent the empty text surroudning message
-                // However, it may happen that the root node contains valid text child, so it need to be added somehow
-                // For some reason, an "new line" may be missing in this case, so just add it
-                if (!isInit || child.textContent.trim() !== "") {
-                    quote += child.textContent;
-                    if (isInit && !quote.endsWith("\n")) {
-                        quote += "\n";
-                    }
-                }
-                break;
-            }
-            default: {
-                break;
-            }
-        }
-
-        if (name == "P") {
-            prevIsP = true;
-        } else {
-            prevIsP = false;
-        }
-    }
-
-    quote = quote.replace(/(\n){3,}/g, '\n\n');
-
-    if (startsWithSpoil && isInit) {
-        quote = "\n" + quote.trimEnd();
-    } else {
-        quote = quote.trim();
-    }
-
-    if (isInit) {
-        quote = quote.replace(/^/gm, '> ');
-    }
-
-    return quote;
-}
 
 function reverseQuote(blocMessage) {
     let author = blocMessage.getElementsByClassName("jvchat-author")[0].textContent.trim();
     let date = blocMessage.getElementsByClassName("jvchat-date")[0].getAttribute("to-quote");
     let header = `> Le ${date} ${author} a écrit :\n`;
-    let quoted = reverseMessage(blocMessage.getElementsByClassName("txt-msg")[0], true);
+
+    let quoted;
+    let jvCode = blocMessage.querySelector(".jvchat-jv-code")?.textContent.trim();
+    if (jvCode) {
+        //JVCODE
+        quoted = "> " + jvCode.split("\n").join("\n> ");
+    } else {
+        //FALLBACK TEXT
+        let plainText = blocMessage.querySelector(".txt-msg").innerText.trim();
+        quoted = "> " + plainText.split("\n").join("\n> ");
+    }
     return header + quoted + '\n\n';
 }
 
