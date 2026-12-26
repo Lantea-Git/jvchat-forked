@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.330
+// @version        0.3.2.335
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -1235,8 +1235,8 @@ hr.jvchat-ruler:first-of-type {
 
 /*[ADD FIX RESPONSIVE RESPAWN 2]*/
 @media (max-width: 612px) {
-    .jvchat-content .messageUser__msg {
-        overflow: visible;
+    .jvchat-toolbar {
+        overflow: hidden;
     }
 }
 
