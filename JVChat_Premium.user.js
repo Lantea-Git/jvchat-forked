@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.340
+// @version        0.3.2.350
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -1883,8 +1883,11 @@ function parseUserInfo(elem) {
     let mp = parseInt(accountMp?.getAttribute("data-val")) || 0;
     let notif = parseInt(accountNotif?.getAttribute("data-val")) || 0;
 
-    let avatar = elem.querySelector(".headerAccount__avatar").style.backgroundImage.slice(5, -2).replace("/avatar-md/", "/avatar/");
+    let avatarSD = elem.querySelector(".headerAccount__avatar").style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1]
+    let avatar = avatarSD?.replace("/avatar-md/", "/avatar/").replace("/avatar-sm/", "/avatar/");
+
     let author = elem.querySelector(".headerAccount__pseudo").textContent.trim();
+
     return { author: author, avatar: avatar, mp: mp, notif: notif };
 }
 
