@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.320
+// @version        0.3.2.330
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -2697,7 +2697,7 @@ function submitEditmessage(bloc) {
             improveImages(contentTxt);
         }
         // MAJ du JVCode avec le texte qui vient d'etre envoye
-        bloc.querySelector(".jvchat-jv-code").textContent = textarea.value;
+        bloc.querySelector(".jvchat-jv-code").textContent = textarea.value.trimEnd();
 
         // "édité" sert de flag dans la fonction addMessages() pour eviter une double saute.
         lastEditionTime[messageId] = [timestamp, "édité", lastEditionTime[messageId]?.[2] ?? false];
