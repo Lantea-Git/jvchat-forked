@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.400
+// @version        0.3.2.410
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -20,6 +20,9 @@
 // CECI EST UN FORK NON OFFICIEL (90% DU TRAVAIL EST ISSU DU TRAVAIL COLOSSAL DE Rand0max / Sans lui et Blaff ce script ne serait plus là).
 // PENSEZ A DESACTIVER JVCHAT OFFICEL (SI INSTALLÉ) SINON CONFLIT ET CRASH.
 // LA VERSION OFFICIELLE DE RANDOMAX EST ICI : https://jvscript.fr/script/jvchat-premium
+
+// Outil utilisé dans ce fork pour lire et télécharger le payload en JSON et déboguer JVChat.
+// Affichage (beautifier, indentation de 4 espaces) : https://greasyfork.org/fr/scripts/575971
 
 // IMMENSE MERCI A SOPHUS-CH POUR SON IDÉE DE LUTILISATION DU MODULE GM POUR LES HEADERS HTTP
 
