@@ -4,7 +4,7 @@
 // @author         Blaff, Rand0max, Atlantis
 // @namespace      JV_Chat_Custsom_Fork
 // @license        MIT
-// @version        0.3.2.410
+// @version        0.3.2.420
 // @icon           https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/128px/2b1b.png
 // @match          http://*.jeuxvideo.com/forums/42-*
 // @match          https://*.jeuxvideo.com/forums/42-*
@@ -1925,8 +1925,8 @@ function parseTopicInfo(elem, payload) {
 }
 
 function fixMessage(elem) {
-    //Fix JV Care : transforme span en balise a avec un lien, voir jvflux (Tech) pour plus d'infos ,array.from pour figée la html live collection
-    let jvcares = Array.from(elem.getElementsByClassName("JvCare"));
+    //Fix JV Care : transforme span en balise a avec un lien, voir jvflux (Tech) pour plus d'infos.
+    let jvcares = elem.querySelectorAll(".JvCare");
     for (let jvcare of jvcares) {
         let a = document.createElement("a");
         a.setAttribute("target", "_blank");
